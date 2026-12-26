@@ -28,7 +28,7 @@ export const LatestPages = () => {
 		<div className='w-full'>
 			<h3 className='mt-4 text-2xl font-semibold tracking-tight text-gray-200'>Personal Pages</h3>
 			<p className='mt-1 text-gray-400 font-semibold text-sm mb-4'>Check out some of my other links below!</p>
-			<ul className='grid grid-cols-2 text-red-400 sm:grid-cols-4 gap-x-4 gap-y-4'>
+			<div className='grid grid-cols-2 text-red-400 sm:grid-cols-4 gap-x-4 gap-y-4'>
 				{sections.map(x => (
 					<a
 						key={x.title}
@@ -39,7 +39,7 @@ export const LatestPages = () => {
 						<p className='mt-2 font-semibold text-center text-gray-200'>{x.title}</p>
 					</a>
 				))}
-			</ul>
+			</div>
 		</div>
 	);
 };

@@ -8,6 +8,7 @@ export interface EmailData {
 	email: string;
 	prompt: string;
 	message: string;
+	website?: string;
 }
 
 const sendEmail = async (emailData: EmailData) => {

@@ -36,3 +36,7 @@ yarn-error.log*
 
 # Sentry
 .sentryclirc
+
+# Generated before each build
+/public/sitemap.xml
+*.tsbuildinfo

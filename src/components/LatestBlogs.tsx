@@ -13,7 +13,7 @@ export const LatestBlogs = ({ blogs }: { blogs: Blog[] }) => {
 							index === 0 ? `rounded-t-md` : index === blogs.length - 1 ? `rounded-b-md` : ``
 						}`}
 					>
-						<a href={`blog/${blog.slug}`} className='flex flex-row gap-4 focus:outline-none'>
+						<a href={`/blog/${blog.slug}`} className='flex flex-row gap-4 focus:outline-none'>
 							<div className='flex flex-col w-full'>
 								<p className='mr-3 text-lg font-medium text-gray-200'>{blog.title}</p>
 								<p className='space-x-2 text-sm font-semibold text-red-600'>

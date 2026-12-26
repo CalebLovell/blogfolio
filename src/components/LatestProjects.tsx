@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Project } from 'pages/portfolio';
 
 export const LatestProjects = ({ projects }: { projects: Project[] }) => {
@@ -21,7 +22,7 @@ const ProjectPreview = ({ project }: { project: Project }) => {
 		>
 			<a href={project.websiteUrl} target='_blank' rel='noopener noreferrer' className='focus:outline-none flex flex-col gap-4'>
 				<p className='text-lg font-medium text-gray-200'>{project.title}</p>
-				<img alt={project.image.alt} src={project.image.url} width={project.image.width} height={project.image.height} />
+				<Image alt={project.image.alt} src={project.image.url} width={project.image.width} height={project.image.height} />
 				<p className='text-sm text-gray-400'>{project.description}</p>
 			</a>
 		</li>

@@ -20,16 +20,14 @@ export const BlogArticle = ({ meta, code }: { meta: Blog; code: any }) => {
 							width={1920}
 							height={960}
 							alt={meta.image.alt}
-							placeholder='blur'
-							blurDataURL={`/${meta.image.url.substring(2)}`}
 						/>
 					</div>
 				</div>
 			</header>
 
-			<main className='w-full max-w-3xl text-gray-200'>
+			<div className='w-full max-w-3xl text-gray-200'>
 				<Component components={MdxComponents} />
-			</main>
+			</div>
 
 			<footer className='flex max-w-3xl flex-row items-center justify-between w-full text-sm'>
 				<div className='flex'>
@@ -45,7 +43,7 @@ export const BlogArticle = ({ meta, code }: { meta: Blog; code: any }) => {
 					</div>
 				</div>
 				<a
-					href={`https://github.com/CalebLovell/website/blob/main/posts/${meta.slug}.mdx`}
+					href={`https://github.com/CalebLovell/blogfolio/blob/main/posts/${meta.slug}.mdx`}
 					target='_blank'
 					rel='noreferrer'
 					className='flex text-center justify-center items-center px-2 py-1.5 text-sm font-medium text-gray-200 transition duration-150 ease-in-out bg-red-600 border-2 border-red-600 rounded-md hover:bg-red-700 hover:border-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 ring-offset-gray-900 focus:ring-red-600'

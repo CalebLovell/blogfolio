@@ -30,7 +30,7 @@ const projects: Project[] = [
 		title: `Latin American Political History Map`,
 		description: `A map and timeline of the political history of Latin America. Choose a date to explore the political landscape of a particular year, or press play and watch the politics of the region evolve over the centuries.`,
 		shortDescription: `Timeline map of Latin America`,
-		image: { url: `/latamap.png`, alt: `A screenshot of the map set to January 1st, 2023`, width: 1094, height: 684 },
+		image: { url: `/latamap.png`, alt: `A screenshot of the map set to January 1st, 2023`, width: 1094, height: 533 },
 		websiteUrl: `https://www.latamap.com/`,
 		githubUrl: `https://github.com/CalebLovell/latamap`,
 		tech: [
@@ -65,7 +65,7 @@ const projects: Project[] = [
 		shortDescription: `Portfolio and blog website`,
 		image: { url: `/blogfolio.png`, alt: `the website's home page`, width: 1094, height: 684 },
 		websiteUrl: `https://www.caleblovell.com/`,
-		githubUrl: `https://github.com/CalebLovell/personal-site`,
+		githubUrl: `https://github.com/CalebLovell/blogfolio`,
 		tech: [
 			{ title: `Next.js`, icon: <SiNextdotjs fr={12} /> },
 			{ title: `React.js`, icon: <SiReact fr={12} /> },

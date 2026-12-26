@@ -25,7 +25,8 @@ export const Header = () => {
 					className='block p-2 font-medium text-center text-gray-200 transition duration-150 ease-in-out rounded-md sm:hidden sm:mx-2 lg:px-4 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800'
 					onClick={() => setIsOpen(!isOpen)}
 				>
-					<MenuAlt2Icon className='w-6 h-6' />
+					<span className='sr-only'>Open menu</span>
+					<MenuAlt2Icon className='w-6 h-6' aria-hidden='true' />
 				</button>
 
 				<div className='hidden sm:flex'>

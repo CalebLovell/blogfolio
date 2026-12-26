@@ -6,10 +6,10 @@ import { Project } from 'pages/portfolio';
 export const ProjectCard = ({ project }: { project: Project }) => {
 	return (
 		<article className='flex flex-col w-full gap-4 p-4 bg-gray-800 rounded-md'>
-			<h1 className='text-3xl font-bold text-gray-200'>{project.title}</h1>
-			<h3 className='text-sm lg:text-base font-normal text-gray-200'>{project.description}</h3>
+			<h2 className='text-3xl font-bold text-gray-200'>{project.title}</h2>
+			<p className='text-sm lg:text-base font-normal text-gray-200'>{project.description}</p>
 			<div>
-				<h2 className='text-sm font-semibold tracking-tighter text-gray-400'>Major Technologies Used:</h2>
+				<p className='text-sm font-semibold tracking-tighter text-gray-400'>Major Technologies Used:</p>
 				<div className='flex flex-wrap gap-2 mt-2'>
 					{project.tech.map(x => (
 						<div
@@ -29,8 +29,6 @@ export const ProjectCard = ({ project }: { project: Project }) => {
 					width={project.image.width}
 					height={project.image.height}
 					alt={project.image.alt}
-					placeholder='blur'
-					blurDataURL={project.image.url}
 				/>
 			</div>
 			<div className='flex justify-end gap-4'>

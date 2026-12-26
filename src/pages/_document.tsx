@@ -5,7 +5,7 @@ class MyDocument extends Document {
 		return (
 			<Html lang='en'>
 				<Head>
-					<link rel='preload' href='/fonts/inter-var.ttf' as='font' type='font/ttf' crossOrigin='anonymous' />
+					<link rel='preload' href='/fonts/inter-var.woff2' as='font' type='font/woff2' crossOrigin='anonymous' />
 					<link rel='icon' href='/favicons/favicon.ico' />
 					<link href='/favicons/favicon.ico' rel='shortcut icon' />
 					<link href='/favicons/site.webmanifest' rel='manifest' />
