@@ -13,9 +13,9 @@ export const BlogPreview = ({ post }: { post: Blog }) => {
 						src={`/${post.image.url.substring(2)}`}
 						width={360}
 						height={220}
+						sizes='(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw'
+						className='w-full object-cover aspect-[18/11]'
 						alt={post.image.alt}
-						layout='responsive'
-						objectFit='cover'
 					/>
 				</div>
 				<div className='flex flex-col justify-between flex-1 h-full p-4 bg-gray-800'>
@@ -33,7 +33,7 @@ export const BlogPreview = ({ post }: { post: Blog }) => {
 					<footer className='flex items-center mt-6'>
 						<div className='flex items-center justify-center flex-shrink-0'>
 							<span className='sr-only'>Caleb Lovell</span>
-							<Image className='object-cover rounded-full' height={40} width={40} src='/profile.jpg' alt='profile' />
+							<Image className='object-cover w-10 h-10 rounded-full' height={40} width={40} src='/profile.jpg' alt='profile' />
 						</div>
 						<div className='ml-3'>
 							<p className='text-sm font-medium text-gray-400'>Caleb Lovell</p>

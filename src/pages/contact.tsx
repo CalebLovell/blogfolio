@@ -35,7 +35,7 @@ export default function Contact() {
 		},
 	});
 
-	const { mutate, isLoading } = useSendEmail();
+	const { mutate, isPending } = useSendEmail();
 
 	const onSubmit = (rawFormData: any) => {
 		mutate(
@@ -176,11 +176,11 @@ export default function Contact() {
 						</div>
 						<button
 							type='submit'
-							disabled={isLoading}
+							disabled={isPending}
 							className='inline-flex items-center px-4 py-2 mt-4 text-sm font-medium leading-4 text-white bg-gray-800 border-2 border-gray-800 rounded-md hover:bg-red-700 hover:border-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 focus:ring-offset-gray-800'
 						>
 							Submit
-							{isLoading && <LoadingSpinner />}
+							{isPending && <LoadingSpinner />}
 						</button>
 					</form>
 				</section>

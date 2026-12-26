@@ -28,6 +28,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
 					src={project.image.url}
 					width={project.image.width}
 					height={project.image.height}
+					sizes='(min-width: 896px) 832px, 100vw'
 					alt={project.image.alt}
 				/>
 			</div>

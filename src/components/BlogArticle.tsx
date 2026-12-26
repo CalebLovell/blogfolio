@@ -19,6 +19,9 @@ export const BlogArticle = ({ meta, code }: { meta: Blog; code: any }) => {
 							src={`/${meta.image.url.substring(2)}`}
 							width={1920}
 							height={960}
+							sizes='(min-width: 672px) 672px, 100vw'
+							priority
+							className='aspect-[2/1]'
 							alt={meta.image.alt}
 						/>
 					</div>
@@ -33,7 +36,7 @@ export const BlogArticle = ({ meta, code }: { meta: Blog; code: any }) => {
 				<div className='flex'>
 					<div className='flex items-center justify-center flex-shrink-0'>
 						<span className='sr-only'>Caleb Lovell</span>
-						<NextImage className='object-cover rounded-full' height={40} width={40} src='/profile.jpg' alt='profile' />
+						<NextImage className='object-cover w-10 h-10 rounded-full' height={40} width={40} src='/profile.jpg' alt='profile' />
 					</div>
 					<div className='ml-3'>
 						<p className='text-sm font-medium text-gray-400'>Caleb Lovell</p>

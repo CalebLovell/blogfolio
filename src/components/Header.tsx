@@ -11,13 +11,11 @@ export const Header = () => {
 	return (
 		<header className='flex items-center justify-between p-2 sm:p-0 h-14'>
 			<div className='items-center justify-between hidden h-full sm:flex'>
-				<NextLink href='/'>
-					<a
-						href='/'
-						className='p-2 font-medium text-center text-gray-200 transition duration-150 ease-in-out rounded-md sm:mx-2 lg:px-4 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800'
-					>
-						Home
-					</a>
+				<NextLink
+					href='/'
+					className='p-2 font-medium text-center text-gray-200 transition duration-150 ease-in-out rounded-md sm:mx-2 lg:px-4 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800'
+				>
+					Home
 				</NextLink>
 			</div>
 			<nav className='flex items-center justify-between h-full'>
@@ -32,13 +30,12 @@ export const Header = () => {
 				<div className='hidden sm:flex'>
 					{desktopNavItems.map(x =>
 						x.type === `link` ? (
-							<NextLink href={x.href} key={x.title}>
-								<a
-									href={x.href}
-									className='p-2 mx-1 font-medium text-center text-gray-200 transition duration-150 ease-in-out rounded-md sm:mx-2 lg:px-4 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800'
-								>
-									{x.title}
-								</a>
+							<NextLink
+								href={x.href}
+								key={x.title}
+								className='p-2 mx-1 font-medium text-center text-gray-200 transition duration-150 ease-in-out rounded-md sm:mx-2 lg:px-4 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800'
+							>
+								{x.title}
 							</NextLink>
 						) : x.type === `dropdown` ? (
 							<Dropdown title={x.title} links={x.links} key={x.title} />
