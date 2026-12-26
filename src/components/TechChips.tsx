@@ -45,3 +45,15 @@ export const TechChips = ({ tech }: { tech: TechName[] }) => (
 		</ul>
 	</div>
 );
+
+// A quieter version for the portfolio cards
+export const TechLine = ({ tech }: { tech: TechName[] }) => (
+	<ul aria-label='Major technologies used' className='flex flex-wrap text-xs text-gray-400 gap-x-4 gap-y-2'>
+		{tech.map(name => (
+			<li key={name} className='flex items-center'>
+				{icons[name] && <span className='mr-1.5 text-red-400 [&_svg]:w-3.5 [&_svg]:h-3.5'>{icons[name]}</span>}
+				{name}
+			</li>
+		))}
+	</ul>
+);

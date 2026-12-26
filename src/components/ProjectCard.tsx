@@ -1,5 +1,5 @@
 import { ButtonLink } from '@components/ButtonLink';
-import { TechChips } from '@components/TechChips';
+import { TechLine } from '@components/TechChips';
 import { ArrowRightIcon, GlobeAltIcon } from '@heroicons/react/outline';
 import { Project } from '@utils/projects';
 import Image from 'next/image';
@@ -24,23 +24,19 @@ export const ProjectCard = ({ project, priority }: { project: Project; priority:
 					priority={priority}
 				/>
 			</NextLink>
-			<div className='flex flex-col gap-5 p-4 lg:p-6 lg:flex-row lg:gap-12'>
-				<div className='flex-1 space-y-3'>
-					<h2 className='text-3xl font-bold text-gray-200'>{title}</h2>
-					<p className='text-base text-gray-200'>{summary}</p>
-				</div>
-				<div className='flex flex-col flex-1 gap-5'>
-					<TechChips tech={tech} />
-					<div className='flex gap-4'>
-						<ButtonLink href={`/portfolio/${slug}`}>
-							See Project
-							<ArrowRightIcon className='w-5 h-5 ml-2' />
-						</ButtonLink>
-						<ButtonLink href={action.href} outline>
-							{action.label}
-							<GlobeAltIcon className='w-5 h-5 ml-2' />
-						</ButtonLink>
-					</div>
+			<div className='p-4 space-y-4 lg:p-6'>
+				<h2 className='text-3xl font-bold text-gray-200'>{title}</h2>
+				<p className='max-w-3xl text-base text-gray-200'>{summary}</p>
+				<TechLine tech={tech} />
+				<div className='flex gap-4 pt-2'>
+					<ButtonLink href={`/portfolio/${slug}`}>
+						See Project
+						<ArrowRightIcon className='w-5 h-5 ml-2' />
+					</ButtonLink>
+					<ButtonLink href={action.href} outline>
+						{action.label}
+						<GlobeAltIcon className='w-5 h-5 ml-2' />
+					</ButtonLink>
 				</div>
 			</div>
 		</article>
