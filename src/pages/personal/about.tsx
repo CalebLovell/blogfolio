@@ -1,3 +1,4 @@
+import { HeroSection } from '@components/HeroSection';
 import { LatestPages } from '@components/LatestPages';
 import { PageWrapper } from '@components/PageWrapper';
 import { jobTitle } from '@utils/me';
@@ -15,8 +16,9 @@ const link = `font-medium text-red-500 transition-colors hover:text-red-700`;
 export default function About() {
 	return (
 		<PageWrapper metadata={metadata}>
-			<div className='px-3 my-4 space-y-6 md:px-5'>
-				<section className='flex flex-col items-center gap-6 p-4 bg-gray-800 rounded-md sm:flex-row lg:p-8 lg:gap-10'>
+			<HeroSection title='About Me' subtitle={jobTitle} />
+			<div className='px-3 my-4 space-y-8 md:px-5'>
+				<section className='flex flex-col items-center gap-6'>
 					<Image
 						src='/profile.jpg'
 						alt='Caleb Lovell'
@@ -24,13 +26,9 @@ export default function About() {
 						height={1335}
 						sizes='288px'
 						priority
-						className='w-56 h-auto rounded-md lg:w-72'
+						className='w-64 h-auto rounded-md sm:w-72'
 					/>
-					<div className='space-y-4 text-base leading-7 text-gray-200 lg:text-lg'>
-						<div>
-							<h1 className='text-3xl font-extrabold tracking-tight text-gray-200 sm:text-4xl'>About Me</h1>
-							<p className='mt-1 text-gray-400'>{jobTitle}</p>
-						</div>
+					<div className='max-w-3xl p-4 space-y-4 text-base leading-7 text-gray-200 bg-gray-800 rounded-md lg:p-6 lg:text-lg'>
 						<p>
 							As a developer, I love building beautiful, data rich, accessible apps. In my free time, I like to read about geopolitics,
 							practice my foreign language skills, and play a lot of beach volleyball!

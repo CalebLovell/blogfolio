@@ -17,7 +17,7 @@ export default function Map({ posts }: { posts: Blog[] }) {
 			<div className='px-3 my-4 md:px-5'>
 				<iframe
 					title='Caleb Travel Map'
-					className='w-full rounded-md h-[65vh] min-h-[400px]'
+					className='w-full rounded-md h-[70vh] md:h-[80vh] min-h-[400px]'
 					src='https://www.google.com/maps/d/u/0/embed?mid=167-Kh7ny79B95iTaVltaQkWJMGA9K0zd&ehbc=2E312F'
 				></iframe>
 				<h2 className='mt-8 mb-4 text-2xl font-semibold tracking-tight text-gray-200'>Places I&apos;ve Written About</h2>

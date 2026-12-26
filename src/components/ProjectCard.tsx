@@ -1,5 +1,5 @@
 import { ButtonLink } from '@components/ButtonLink';
-import { TechLine } from '@components/TechChips';
+import { TechLine } from '@components/TechLine';
 import { ArrowRightIcon, GlobeAltIcon } from '@heroicons/react/outline';
 import { Project } from '@utils/projects';
 import Image from 'next/image';

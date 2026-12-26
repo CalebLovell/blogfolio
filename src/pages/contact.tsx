@@ -84,37 +84,35 @@ export default function Contact() {
 				</HeroSection>
 				<section className='w-full max-w-3xl mx-auto my-8 rounded-md'>
 					<form className='w-full space-y-4 rounded-lg' onSubmit={handleSubmit(onSubmit)} autoComplete='off'>
-						<div className='grid gap-4 sm:grid-cols-2'>
-							<div>
-								<label htmlFor='name' className='text-base font-semibold text-gray-200'>
-									Name
-								</label>
-								<input
-									{...register(`name`)}
-									id='name'
-									name='name'
-									className='w-full p-2 mt-2 text-gray-200 placeholder-gray-400 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-0 focus:ring-red-600 focus:border-red-600 sm:text-sm'
-									placeholder='Your name'
-									type='text'
-									required
-									maxLength={100}
-								/>
-							</div>
-							<div>
-								<label htmlFor='email' className='text-base font-semibold text-gray-200'>
-									Email
-								</label>
-								<input
-									{...register(`email`)}
-									id='email'
-									name='email'
-									className='w-full p-2 mt-2 text-gray-200 placeholder-gray-400 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-0 focus:ring-red-600 focus:border-red-600 sm:text-sm'
-									placeholder='Your email'
-									type='email'
-									required
-									maxLength={100}
-								/>
-							</div>
+						<div>
+							<label htmlFor='name' className='text-base font-semibold text-gray-200'>
+								Name
+							</label>
+							<input
+								{...register(`name`)}
+								id='name'
+								name='name'
+								className='w-full p-2 mt-2 text-gray-200 placeholder-gray-400 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-0 focus:ring-red-600 focus:border-red-600 sm:text-sm'
+								placeholder='Your name'
+								type='text'
+								required
+								maxLength={100}
+							/>
+						</div>
+						<div>
+							<label htmlFor='email' className='text-base font-semibold text-gray-200'>
+								Email
+							</label>
+							<input
+								{...register(`email`)}
+								id='email'
+								name='email'
+								className='w-full p-2 mt-2 text-gray-200 placeholder-gray-400 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-0 focus:ring-red-600 focus:border-red-600 sm:text-sm'
+								placeholder='Your email'
+								type='email'
+								required
+								maxLength={100}
+							/>
 						</div>
 						<RadioGroup value={selectedPrompt} onChange={setSelectedPrompt}>
 							<RadioGroup.Label className='text-base font-semibold text-gray-200'>Select a Prompt</RadioGroup.Label>

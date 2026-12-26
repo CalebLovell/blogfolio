@@ -6,7 +6,7 @@ import { projects } from '@utils/projects';
 const metadata = {
 	title: `Caleb Lovell's Projects Portfolio`,
 	description: `Check out some of the websites I've built`,
-	image: projects[0].cover.src,
+	image: projects[0].screenshot.src,
 	largeImage: true,
 };
 
