@@ -1,4 +1,4 @@
-// The projects on the home page, which hasn't been redesigned yet. Every other page uses utils/projects.ts
+// The projects on the home page, which stays as it is for now. The portfolio uses utils/projects.ts
 export interface HomeProject {
 	title: string;
 	description: string;

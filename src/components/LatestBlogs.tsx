@@ -1,17 +1,15 @@
 import { BookOpenIcon } from '@heroicons/react/solid';
 import { Blog } from 'pages/blog';
 
-export const LatestBlogs = ({ blogs }: { blogs: Blog[] }) => {
+export const LatestBlogs = ({ blogs, title = `Latest Blog Posts` }: { blogs: Blog[]; title?: string }) => {
 	return (
 		<div className='w-full'>
-			<h3 className='my-4 text-2xl font-semibold tracking-tight text-gray-200'>Latest Blog Posts</h3>
+			<h3 className='my-4 text-2xl font-semibold tracking-tight text-gray-200'>{title}</h3>
 			<ul className='w-full divide-y divide-gray-700 rounded-md'>
-				{blogs.map((blog, index) => (
+				{blogs.map(blog => (
 					<li
 						key={blog.slug}
-						className={`p-4 bg-gray-800 transition duration-75 ease-in-out hover:bg-gray-700 focus-within:ring-2 focus-within:ring-inset focus-within:ring-red-600 ${
-							index === 0 ? `rounded-t-md` : index === blogs.length - 1 ? `rounded-b-md` : ``
-						}`}
+						className='p-4 bg-gray-800 transition duration-75 ease-in-out first:rounded-t-md last:rounded-b-md hover:bg-gray-700 focus-within:ring-2 focus-within:ring-inset focus-within:ring-red-600'
 					>
 						<a href={`/blog/${blog.slug}`} className='flex flex-row gap-4 focus:outline-none'>
 							<div className='flex flex-col w-full'>

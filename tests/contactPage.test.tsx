@@ -6,11 +6,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 const mutate = vi.hoisted(() => vi.fn());
 vi.mock(`api/sendEmail`, () => ({ useSendEmail: () => ({ mutate, isPending: false }) }));
-vi.mock(`@components/site/SiteLayout`, () => ({
-	container: ``,
-	SiteLayout: ({ children }) => <div>{children}</div>,
-	PageTitle: ({ children }) => <div>{children}</div>,
-}));
+vi.mock(`@components/PageWrapper`, () => ({ PageWrapper: ({ children }) => <div>{children}</div> }));
 
 beforeEach(() => {
 	mutate.mockReset();
@@ -21,18 +17,18 @@ const fillInAndSubmit = async () => {
 	await userEvent.type(screen.getByLabelText(`Name`), `Ana`);
 	await userEvent.type(screen.getByLabelText(`Email`), `ana@example.com`);
 	await userEvent.type(screen.getByLabelText(`Message`), `Hello`);
-	await userEvent.click(screen.getByRole(`button`, { name: `Send message` }));
+	await userEvent.click(screen.getByRole(`button`, { name: `Submit` }));
 };
 
-it(`can be sent without choosing a topic`, async () => {
+it(`can be sent without choosing a prompt`, async () => {
 	render(<Contact />);
 	await fillInAndSubmit();
-	expect(mutate.mock.calls[0][0]).toMatchObject({ name: `Ana`, prompt: `No topic chosen` });
+	expect(mutate.mock.calls[0][0]).toMatchObject({ name: `Ana`, prompt: `Tell me about the project you're working on` });
 });
 
-it(`sends the chosen topic`, async () => {
+it(`sends a prompt from the list that is showing`, async () => {
 	render(<Contact />);
-	await userEvent.click(screen.getByLabelText(`I'd like to work with you`));
+	await userEvent.click(screen.getByRole(`button`, { name: `Work With Me` }));
 	await fillInAndSubmit();
 	expect(mutate.mock.calls[0][0].prompt).toBe(`I'd like to work with you`);
 });

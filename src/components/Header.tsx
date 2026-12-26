@@ -1,5 +1,5 @@
 import { Dropdown } from '@components/Dropdown';
-import { BookOpenIcon, ChatIcon, FolderOpenIcon, MapIcon, MenuAlt2Icon, MusicNoteIcon } from '@heroicons/react/outline';
+import { BookOpenIcon, ChatIcon, FolderOpenIcon, MapIcon, MenuAlt2Icon, MusicNoteIcon, UserIcon } from '@heroicons/react/outline';
 import { useStore } from '@utils/store';
 import NextLink from 'next/link';
 import * as React from 'react';
@@ -83,7 +83,7 @@ export const desktopNavItems: NavItems = [
 		type: `dropdown`,
 		title: `Personal`,
 		links: [
-			{ name: `Tech Stack`, href: `/personal/tech`, icon: <ChatIcon className='w-6 h-6' /> },
+			{ name: `About Me`, href: `/personal/about`, icon: <UserIcon className='w-6 h-6' /> },
 			{ name: `Travel`, href: `/personal/map`, icon: <MapIcon className='w-6 h-6' /> },
 			{ name: `Music`, href: `/personal/music`, icon: <MusicNoteIcon className='w-6 h-6' /> },
 		],

@@ -1,3 +1,5 @@
+import type { TechName } from '@components/TechChips';
+
 interface Picture {
 	src: string;
 	alt: string;
@@ -19,11 +21,10 @@ export interface Project {
 	title: string;
 	tagline: string;
 	summary: string;
-	// The project's own colors, as Tailwind classes
-	colors: { band: string; button: string; pale: string };
 	cover: Picture;
 	action: { label: string; href: string };
 	codeUrl: string;
+	tech: TechName[];
 	facts: { label: string; value?: string; draft?: string }[];
 	why: Section;
 	features: { title: string; text: string; picture: Picture }[];
@@ -37,20 +38,19 @@ export const projects: Project[] = [
 		title: `Songbook`,
 		tagline: `A record of every bird singing in your yard.`,
 		summary: `A record of every bird singing in your yard. A small computer listens around the clock, names each bird by its song, and paints the day as it happens. No account, no subscription, no cloud.`,
-		colors: { band: `bg-[#1f3d12] text-white`, button: `bg-white text-[#1f3d12]`, pale: `bg-[#f1f5ec]` },
 		cover: {
 			src: `/projects/songbook-birds.webp`,
 			alt: `Paintings of the birds heard today, with the most frequent drawn largest`,
 			width: 1676,
 			height: 1348,
 		},
-		action: { label: `Open the live demo`, href: `https://songbookbirds.com` },
+		action: { label: `Open Live Demo`, href: `https://songbookbirds.com` },
 		codeUrl: `https://github.com/CalebLovell/Songbook`,
+		tech: [`Python`, `TypeScript`, `React.js`, `TanStack Start`, `SQLite`, `Raspberry Pi`],
 		facts: [
 			{ label: `Started`, value: `July 2026` },
 			{ label: `Runs on`, value: `Raspberry Pi with a USB microphone` },
 			{ label: `Listens with`, value: `BirdNET` },
-			{ label: `Built with`, value: `Python, TypeScript, React, TanStack Start and SQLite` },
 			{ label: `Grew out of`, value: `BirdNET-Pi, an open source project` },
 		],
 		why: { title: `Why I made it`, draft: `Two or three sentences on where the idea came from.` },
@@ -104,20 +104,19 @@ export const projects: Project[] = [
 		title: `LataMap`,
 		tagline: `Two and a half centuries of Latin American politics on one map.`,
 		summary: `Choose a date to see who ran each country in Latin America, or press play and watch the politics of the region evolve over the centuries.`,
-		colors: { band: `bg-[#fde3bf] text-[#3a0a0c]`, button: `bg-[#a30d14] text-white`, pale: `bg-[#fdf3e4]` },
 		cover: {
 			src: `/projects/latamap-map.webp`,
 			alt: `The map in June 2023 with Brazil selected, and each country colored by the politics of its leader`,
 			width: 784,
 			height: 885,
 		},
-		action: { label: `Open the map`, href: `https://www.latamap.com/` },
+		action: { label: `Open Map`, href: `https://www.latamap.com/` },
 		codeUrl: `https://github.com/CalebLovell/latamap`,
+		tech: [`D3.js`, `Remix Run`, `Prisma`, `Postgres`, `React.js`, `Tailwind CSS`, `TypeScript`],
 		facts: [
 			{ label: `Launched`, value: `June 2023` },
 			{ label: `Leaders`, value: `Nearly 2,000` },
 			{ label: `Countries`, value: `23` },
-			{ label: `Built with`, value: `D3, React, TypeScript and Postgres` },
 		],
 		why: {
 			title: `Why I made it`,
@@ -169,19 +168,18 @@ export const projects: Project[] = [
 		title: `SteelPoll`,
 		tagline: `Polls that show how much the voting system matters.`,
 		summary: `Make a poll, share it with friends and watch the votes arrive. You can vote with First Past The Post, Ranked Choice and STAR. No ads, and no account needed.`,
-		colors: { band: `bg-[#1b3fae] text-white`, button: `bg-white text-[#1b3fae]`, pale: `bg-[#edf1fc]` },
 		cover: {
 			src: `/steelpoll_results.png`,
 			alt: `SteelPoll results for the question What is the best fruit, won by banana`,
 			width: 1056,
 			height: 659,
 		},
-		action: { label: `Make a poll`, href: `https://www.steelpoll.com/` },
+		action: { label: `Make a Poll`, href: `https://www.steelpoll.com/` },
 		codeUrl: `https://github.com/CalebLovell/steelpoll`,
+		tech: [`Next.js`, `React.js`, `Firebase`, `D3.js`, `Tailwind CSS`, `TypeScript`],
 		facts: [
 			{ label: `Started`, value: `2021` },
 			{ label: `Voting systems`, value: `First Past The Post, Ranked Choice and STAR` },
-			{ label: `Built with`, value: `Next.js, TypeScript, Firebase and D3` },
 		],
 		why: {
 			title: `Why I made it`,

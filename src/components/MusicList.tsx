@@ -4,42 +4,59 @@ import Image from 'next/image';
 
 type Props = {
 	list: MusicListType[0];
-	headerColor: string;
 };
 
-const focus = `focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-blue-600`;
-
-export const MusicList = ({ list, headerColor }: Props) => {
+export const MusicList = ({ list }: Props) => {
 	return (
-		<section className='overflow-hidden border rounded-md border-line'>
+		<section key={list.genre} className='flex flex-col w-full bg-gray-800 rounded-md'>
 			<a
 				href={list.youtubePlaylistUrl}
 				target='_blank'
 				rel='noreferrer'
-				className={`flex items-center justify-between gap-4 px-5 py-6 group ${headerColor} ${focus}`}
+				className='flex items-center justify-between p-4 transition duration-75 ease-in-out group focus-within:ring-2 focus:outline-none focus-within:ring-inset focus-within:ring-red-600 hover:bg-gray-700 hover:rounded-t-md'
 			>
-				<h2 className='text-3xl font-extrabold tracking-tight lg:text-4xl'>{list.genre}</h2>
-				<span className='flex items-center gap-2 text-base font-bold group-hover:underline underline-offset-4'>
-					<SiYoutube size={24} aria-hidden='true' />
-					Playlist
-				</span>
+				<h3 className='text-2xl font-semibold tracking-tight text-gray-200'>{list.genre}</h3>
+				<div className='flex justify-center items-center p-2 rounded-md group-hover:bg-gray-900 bg-gray-700'>
+					<SiYoutube fr={12} size={26} className='text-red-400 group-hover:text-red-600' />
+				</div>
 			</a>
-			<ol className='divide-y divide-line'>
+			<ul className='text-sm text-gray-400 divide-y border-t border-gray-700 divide-gray-700'>
 				{list.songs.map(song => (
 					<li key={song.title}>
-						<a href={song.links.youtube} target='_blank' rel='noreferrer' className={`flex items-center gap-4 px-5 py-3 group ${focus}`}>
-							<Image width={56} height={56} className='flex-none object-cover rounded-md w-14 h-14' src={song.artist.url} alt='' />
-							<span className='flex-1 min-w-0 leading-snug'>
-								<span className='block font-bold group-hover:underline underline-offset-4'>{song.title}</span>
-								<span className='block text-base text-muted'>
-									{song.artist.name}, {song.album}
-								</span>
-							</span>
-							<span className='text-base text-muted'>{song.time}</span>
+						<a
+							href={song.links.youtube}
+							target='_blank'
+							rel='noreferrer'
+							className='flex justify-between px-4 py-3 transition duration-75 ease-in-out group hover:bg-gray-700 focus-within:ring-2 focus:outline-none focus-within:ring-inset focus-within:ring-red-600'
+						>
+							<div className='flex'>
+								<div className='flex pr-4'>
+									<Image
+										width={48}
+										height={48}
+										className='flex-none object-cover w-12 h-12 rounded-full bg-gray-800'
+										src={song.artist.url}
+										alt={`${song.artist.name} profile pic`}
+									/>
+								</div>
+								<div className='min-w-0 flex-auto'>
+									<p className='text-sm font-semibold leading-6 text-white'>{song.title}</p>
+									<p className='mt-1 truncate text-xs leading-5 text-gray-400'>{song.artist.name}</p>
+								</div>
+							</div>
+							<div className='flex space-x-4'>
+								<div className='hidden sm:flex sm:flex-col sm:items-end'>
+									<p className='text-sm leading-6 text-white'>{song.album}</p>
+									<p className='mt-1 text-xs leading-5 text-gray-400'>{song.time}</p>
+								</div>
+								<div className='flex justify-center items-center p-2 rounded-md group-hover:bg-gray-900 bg-gray-700'>
+									<SiYoutube fr={12} size={26} className='text-red-400 group-hover:text-red-600' />
+								</div>
+							</div>
 						</a>
 					</li>
 				))}
-			</ol>
+			</ul>
 		</section>
 	);
 };

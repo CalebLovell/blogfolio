@@ -28,14 +28,8 @@ export const groupPosts = (posts: Blog[]) =>
 		posts: posts.filter(post => getGroup(post.slug) === name && !getEntry(post.slug).unlisted).sort((a, b) => b.index - a.index),
 	}));
 
-// The next post in the same group, going back to the first after the last
-export const getNextPost = (posts: Blog[], slug: string) => {
-	const group = groupPosts(posts).find(x => x.name === getGroup(slug))?.posts ?? [];
-	const next = group[(group.findIndex(x => x.slug === slug) + 1) % group.length];
-	return next && next.slug !== slug ? next : null;
-};
-
-export const getYear = (date: string) => date.match(/\d{4}$/)?.[0] ?? date;
-
-const WORDS_PER_MINUTE = 230;
-export const getMinutes = (text: string) => Math.max(1, Math.round(text.trim().split(/\s+/).length / WORDS_PER_MINUTE));
+// The other posts in the same group
+export const getRelatedPosts = (posts: Blog[], slug: string) =>
+	groupPosts(posts)
+		.find(x => x.name === getGroup(slug))
+		?.posts.filter(x => x.slug !== slug) ?? [];

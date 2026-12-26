@@ -1,6 +1,6 @@
 import { getAllPostsMeta } from '@utils/mdx';
 import { ballots, choices, countFirstPastThePost, countRankedChoice, countSTAR } from '@utils/votingExample';
-import { getNextPost, groupPosts } from '@utils/writing';
+import { getRelatedPosts, groupPosts } from '@utils/writing';
 import { expect, it } from 'vitest';
 
 it(`picks a different winner with each voting system`, () => {
@@ -21,10 +21,11 @@ it(`lists every post once, except the paywall one`, () => {
 	expect(groupPosts(posts).map(x => x.posts.length)).toEqual([2, 3, 3]);
 });
 
-it(`always has another post to read next`, () => {
+it(`suggests other posts to read, never the same one`, () => {
 	const posts = getAllPostsMeta();
 	posts.forEach(({ slug }) => {
-		expect(getNextPost(posts, slug)?.slug).toBeTruthy();
-		expect(getNextPost(posts, slug)?.slug).not.toBe(slug);
+		const related = getRelatedPosts(posts, slug).map(x => x.slug);
+		expect(related.length).toBeGreaterThan(0);
+		expect(related).not.toContain(slug);
 	});
 });

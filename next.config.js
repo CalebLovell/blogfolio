@@ -6,11 +6,17 @@ const nextConfig = {
 	// Notes about text that is still missing show everywhere except on the live site
 	env: { SHOW_DRAFTS: process.env.VERCEL_ENV === `production` ? `` : `yes` },
 	async redirects() {
-		// Addresses from before the redesign
 		return [
-			{ source: `/portfolio`, destination: `/projects`, permanent: true },
-			{ source: `/personal/tech`, destination: `/about`, permanent: true },
-			{ source: `/personal/map`, destination: `/about#travel`, permanent: true },
+			{
+				source: `/projects`,
+				destination: `/portfolio`,
+				permanent: true,
+			},
+			{
+				source: `/personal/tech`,
+				destination: `/personal/about`,
+				permanent: true,
+			},
 		];
 	},
 };

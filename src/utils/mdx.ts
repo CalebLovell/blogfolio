@@ -1,4 +1,3 @@
-import { getMinutes } from '@utils/writing';
 import fs from 'fs';
 import matter from 'gray-matter';
 import { bundleMDX } from 'mdx-bundler';
@@ -24,12 +23,11 @@ export const getAllPostsMeta = () => {
 				// Get the file name without .mdx
 				const slug = path.basename(filePath).replace(`.mdx`, ``);
 				// Use gray-matter to extract the post meta from post content
-				const { data, content } = matter(source);
+				const data = matter(source).data;
 
 				return {
 					...(data as Blog),
 					slug,
-					minutes: getMinutes(content),
 				};
 			})
 
@@ -50,7 +48,6 @@ export const getPostBySlug = async (slug: string) => {
 	const meta = {
 		...(frontmatter as Blog),
 		slug,
-		minutes: getMinutes(matter(source).content),
 	};
 
 	return {

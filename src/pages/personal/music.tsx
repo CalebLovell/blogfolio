@@ -1,5 +1,6 @@
+import { HeroSection } from '@components/HeroSection';
 import { MusicList } from '@components/MusicList';
-import { container, PageTitle, SiteLayout } from '@components/site/SiteLayout';
+import { PageWrapper } from '@components/PageWrapper';
 import { music } from '@utils/music';
 import { Lottie } from 'lottie-react';
 
@@ -10,21 +11,16 @@ const metadata = {
 	description: `Top 10 lists for my favorite music genres`,
 };
 
-// One for each genre, in the order of utils/music.ts
-const headerColors = [`bg-[#3b1c6b] text-white`, `bg-[#f5c542] text-ink`];
-
 export default function Music() {
 	return (
-		<SiteLayout metadata={metadata}>
-			<PageTitle title='Music Corner'>
-				<p>A few top ten lists for my favorite music genres</p>
-				<Lottie src={beat} autoplay loop className='h-10 mt-6 w-fit' />
-			</PageTitle>
-			<div className={`${container} grid items-start gap-10 pb-16 lg:grid-cols-2 lg:pb-24`}>
-				{music.map((list, i) => (
-					<MusicList key={list.genre} list={list} headerColor={headerColors[i % headerColors.length]} />
+		<PageWrapper metadata={metadata}>
+			<HeroSection title='Music Corner' subtitle='A few top ten lists for my favorite music genres' />
+			<Lottie src={beat} autoplay loop className='h-10 my-2' />
+			<section className='grid items-start gap-5 px-3 my-4 md:px-5 lg:grid-cols-2'>
+				{music.map(list => (
+					<MusicList key={list.genre} list={list} />
 				))}
-			</div>
-		</SiteLayout>
+			</section>
+		</PageWrapper>
 	);
 }

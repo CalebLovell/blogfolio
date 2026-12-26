@@ -6,7 +6,18 @@ const path = require(`path`);
 const SITE = `https://www.caleblovell.com`;
 const root = path.join(__dirname, `..`);
 
-const pages = [`/`, `/projects`, `/projects/songbook`, `/projects/latamap`, `/projects/steelpoll`, `/blog`, `/about`, `/personal/music`, `/contact`];
+const pages = [
+	`/`,
+	`/blog`,
+	`/portfolio`,
+	`/portfolio/songbook`,
+	`/portfolio/latamap`,
+	`/portfolio/steelpoll`,
+	`/personal/about`,
+	`/personal/map`,
+	`/personal/music`,
+	`/contact`,
+];
 const posts = fs
 	.readdirSync(path.join(root, `posts`))
 	.filter(file => file.endsWith(`.mdx`))

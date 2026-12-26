@@ -2,4 +2,4 @@
 export const showDrafts = Boolean(process.env.SHOW_DRAFTS);
 
 export const DraftNote = ({ children }: { children: React.ReactNode }) =>
-	showDrafts ? <span className='inline-block px-3 py-1.5 text-base rounded-md bg-[#fff3b8] text-[#3d3200]'>Your words: {children}</span> : null;
+	showDrafts ? <p className='p-3 text-sm text-gray-400 border border-gray-500 border-dashed rounded-md'>Your words: {children}</p> : null;

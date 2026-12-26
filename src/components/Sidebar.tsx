@@ -1,5 +1,5 @@
 import { Dialog, Transition } from '@headlessui/react';
-import { BookOpenIcon, ChatIcon, CodeIcon, FolderOpenIcon, MapIcon, MusicNoteIcon } from '@heroicons/react/outline';
+import { BookOpenIcon, ChatIcon, FolderOpenIcon, MapIcon, MusicNoteIcon, UserIcon } from '@heroicons/react/outline';
 import { HomeIcon, XIcon } from '@heroicons/react/outline';
 import { useStore } from '@utils/store';
 import NextLink from 'next/link';
@@ -84,9 +84,9 @@ export const mobileNavItems = [
 		icon: <FolderOpenIcon className='w-6 h-6' />,
 	},
 	{
-		title: `Tech Stack`,
-		href: `/personal/tech`,
-		icon: <CodeIcon className='w-6 h-6' />,
+		title: `About Me`,
+		href: `/personal/about`,
+		icon: <UserIcon className='w-6 h-6' />,
 	},
 	{
 		title: `Travel`,
