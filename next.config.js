@@ -5,6 +5,8 @@ const nextConfig = {
 	reactStrictMode: true,
 	// Notes about text that is still missing show everywhere except on the live site
 	env: { SHOW_DRAFTS: process.env.VERCEL_ENV === `production` ? `` : `yes` },
+	// 90 keeps the small text in the portfolio screenshots sharp
+	images: { qualities: [75, 90] },
 	async redirects() {
 		return [
 			{

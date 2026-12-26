@@ -14,9 +14,9 @@ export default function Portfolio() {
 	return (
 		<PageWrapper metadata={metadata}>
 			<HeroSection title='Portfolio' subtitle="A list of projects I've built" />
-			<section className='px-3 my-4 space-y-6 md:px-5 md:space-y-8'>
+			<section className='px-3 my-4 space-y-8 md:px-5 md:space-y-12'>
 				{projects.map((project, i) => (
-					<ProjectCard key={project.slug} project={project} flip={i % 2 === 1} priority={i === 0} />
+					<ProjectCard key={project.slug} project={project} priority={i === 0} />
 				))}
 			</section>
 		</PageWrapper>

@@ -22,6 +22,8 @@ export interface Project {
 	tagline: string;
 	summary: string;
 	cover: Picture;
+	// The whole website, for the portfolio page
+	screenshot: Picture;
 	action: { label: string; href: string };
 	codeUrl: string;
 	tech: TechName[];
@@ -43,6 +45,12 @@ export const projects: Project[] = [
 			alt: `Paintings of the birds heard today, with the most frequent drawn largest`,
 			width: 1676,
 			height: 1348,
+		},
+		screenshot: {
+			src: `/projects/songbook-site.webp`,
+			alt: `The Songbook website on July 26th, 2026, with 41 species listed beside a collage of their paintings`,
+			width: 1920,
+			height: 1080,
 		},
 		action: { label: `Open Live Demo`, href: `https://songbookbirds.com` },
 		codeUrl: `https://github.com/CalebLovell/Songbook`,
@@ -110,6 +118,12 @@ export const projects: Project[] = [
 			width: 784,
 			height: 885,
 		},
+		screenshot: {
+			src: `/latamap.png`,
+			alt: `The LataMap website in June 2023, with the map, its timeline and a list of historical events`,
+			width: 1917,
+			height: 934,
+		},
 		action: { label: `Open Map`, href: `https://www.latamap.com/` },
 		codeUrl: `https://github.com/CalebLovell/latamap`,
 		tech: [`D3.js`, `Remix Run`, `Prisma`, `Postgres`, `React.js`, `Tailwind CSS`, `TypeScript`],
@@ -171,6 +185,12 @@ export const projects: Project[] = [
 		cover: {
 			src: `/steelpoll_results.png`,
 			alt: `SteelPoll results for the question What is the best fruit, won by banana`,
+			width: 1056,
+			height: 659,
+		},
+		screenshot: {
+			src: `/steelpoll_results.png`,
+			alt: `The SteelPoll results page for the question What is the best fruit, won by banana`,
 			width: 1056,
 			height: 659,
 		},
