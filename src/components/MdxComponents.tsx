@@ -15,11 +15,7 @@ export const MdxComponents = {
 			);
 		}
 
-		return (
-			<NextLink href={href} passHref>
-				<a className='font-medium text-red-500 transition-colors hover:text-red-700' {...props} />
-			</NextLink>
-		);
+		return <NextLink href={href} className='font-medium text-red-500 transition-colors hover:text-red-700' {...props} />;
 	},
 	ul: (props: any) => <ul className='pl-4 my-4 leading-7 list-disc md:pl-10' {...props} />,
 	ol: (props: any) => <ol className='pl-4 my-4 leading-7 list-decimal md:pl-10' {...props} />,
@@ -34,7 +30,7 @@ export const MdxComponents = {
 	},
 	img: ({ ...props }: { children: React.ReactNode }) => (
 		<div className='my-5'>
-			<NextImage className='rounded-md' layout='fill' {...(props as any)} />
+			<NextImage className='rounded-md' {...(props as any)} />
 		</div>
 	),
 	blockquote: (props: any) => <blockquote className='pl-4 my-4 font-medium border-l-4 border-gray-200 bg-gray-800' {...props} />,

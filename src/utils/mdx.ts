@@ -1,5 +1,4 @@
 import fs from 'fs';
-import { sync } from 'glob';
 import matter from 'gray-matter';
 import { bundleMDX } from 'mdx-bundler';
 import { Blog } from 'pages/blog';
@@ -9,16 +8,17 @@ const ROOT_PATH = process.cwd();
 const POSTS_PATH = path.join(ROOT_PATH, `posts`);
 
 export const getAllPostsMeta = () => {
-	const PATH = path.join(POSTS_PATH);
-
 	// Get all file paths in the posts folder (that end with .mdx)
-	const paths = sync(`${PATH}/**/*.mdx`);
+	const paths = fs
+		.readdirSync(POSTS_PATH)
+		.filter(file => file.endsWith(`.mdx`))
+		.map(file => path.join(POSTS_PATH, file));
 
 	return (
 		paths
 			.map(filePath => {
 				// Get the content of the file
-				const source = fs.readFileSync(path.join(filePath), `utf8`);
+				const source = fs.readFileSync(filePath, `utf8`);
 
 				// Get the file name without .mdx
 				const slug = path.basename(filePath).replace(`.mdx`, ``);

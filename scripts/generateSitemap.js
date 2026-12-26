@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Runs before every build (see "prebuild" in package.json), so new posts are added automatically
 const fs = require(`fs`);
 const path = require(`path`);

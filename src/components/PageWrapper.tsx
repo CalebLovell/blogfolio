@@ -7,6 +7,7 @@ import PlausibleProvider from 'next-plausible';
 import { Sidebar } from './Sidebar';
 
 interface Props {
+	children: React.ReactNode;
 	metadata?: {
 		title?: string;
 		description?: string;

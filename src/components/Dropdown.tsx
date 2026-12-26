@@ -33,13 +33,12 @@ export const Dropdown = ({ title, links }: Props) => {
 						<Popover.Panel static className='absolute z-10 px-2 mt-3 transform -translate-x-1/2 left-1/2 sm:px-0'>
 							<div className='flex flex-col p-4 space-y-4 overflow-hidden rounded-lg shadow-lg bg-gray-800'>
 								{links.map(item => (
-									<Link href={item.href} key={item.name}>
-										<a
-											href={item.href}
-											className='w-32 p-2 font-medium text-gray-200 transition duration-150 ease-in-out rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800'
-										>
-											<p className='text-base font-medium text-gray-200 text-center'>{item.name}</p>
-										</a>
+									<Link
+										href={item.href}
+										key={item.name}
+										className='w-32 p-2 font-medium text-gray-200 transition duration-150 ease-in-out rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800'
+									>
+										<p className='text-base font-medium text-gray-200 text-center'>{item.name}</p>
 									</Link>
 								))}
 							</div>

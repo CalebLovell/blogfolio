@@ -34,7 +34,7 @@ export const MusicList = ({ list }: Props) => {
 									<Image
 										width={48}
 										height={48}
-										className='flex-none object-cover rounded-full bg-gray-800'
+										className='flex-none object-cover w-12 h-12 rounded-full bg-gray-800'
 										src={song.artist.url}
 										alt={`${song.artist.name} profile pic`}
 									/>

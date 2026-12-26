@@ -1,10 +1,10 @@
 import path from 'path';
 import { defineConfig } from 'vitest/config';
 
-const src = path.resolve(__dirname, `src`);
+const src = path.resolve(import.meta.dirname, `src`);
 
 export default defineConfig({
-	esbuild: { jsx: `automatic` },
+	oxc: { jsx: { runtime: `automatic` } },
 	resolve: {
 		alias: {
 			'@components': `${src}/components`,

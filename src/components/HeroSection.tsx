@@ -1,4 +1,5 @@
 interface Props {
+	children?: React.ReactNode;
 	title: string;
 	subtitle: string;
 }

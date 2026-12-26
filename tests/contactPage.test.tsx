@@ -5,7 +5,7 @@ import Contact from 'pages/contact';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 const mutate = vi.hoisted(() => vi.fn());
-vi.mock(`api/sendEmail`, () => ({ useSendEmail: () => ({ mutate, isLoading: false }) }));
+vi.mock(`api/sendEmail`, () => ({ useSendEmail: () => ({ mutate, isPending: false }) }));
 vi.mock(`@components/PageWrapper`, () => ({ PageWrapper: ({ children }) => <div>{children}</div> }));
 
 beforeEach(() => {

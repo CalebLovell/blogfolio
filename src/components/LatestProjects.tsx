@@ -22,7 +22,13 @@ const ProjectPreview = ({ project }: { project: Project }) => {
 		>
 			<a href={project.websiteUrl} target='_blank' rel='noopener noreferrer' className='focus:outline-none flex flex-col gap-4'>
 				<p className='text-lg font-medium text-gray-200'>{project.title}</p>
-				<Image alt={project.image.alt} src={project.image.url} width={project.image.width} height={project.image.height} />
+				<Image
+					alt={project.image.alt}
+					src={project.image.url}
+					width={project.image.width}
+					height={project.image.height}
+					sizes='(min-width: 1024px) 350px, (min-width: 640px) 50vw, 100vw'
+				/>
 				<p className='text-sm text-gray-400'>{project.description}</p>
 			</a>
 		</li>

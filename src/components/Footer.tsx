@@ -53,7 +53,8 @@ export const Footer = () => {
 						rel='noreferrer'
 					>
 						Click here
-					</a>{` `}
+					</a>
+					{` `}
 					to see the code!
 				</p>
 				<div className='flex items-center justify-center space-x-6 md:mt-0'>

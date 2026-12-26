@@ -1,7 +1,6 @@
-import axios from 'axios';
+import { useMutation } from '@tanstack/react-query';
+import { useToasts } from '@utils/toasts';
 import { usePlausible } from 'next-plausible';
-import { useMutation } from 'react-query';
-import { useToasts } from 'react-toast-notifications';
 
 export interface EmailData {
 	name: string;
@@ -12,27 +11,28 @@ export interface EmailData {
 }
 
 const sendEmail = async (emailData: EmailData) => {
-	const { data } = await axios.post<EmailData>(`/api/contact`, emailData, {
-		headers: {
-			Accept: `application/json, text/plain, */*`,
-			'Content-Type': `application/json`,
-		},
+	const response = await fetch(`/api/contact`, {
+		method: `POST`,
+		headers: { 'Content-Type': `application/json` },
+		body: JSON.stringify(emailData),
 	});
-	return data;
+	if (!response.ok) {
+		// The answer isn't JSON if the request never reached our code
+		const body = await response.json().catch(() => null);
+		throw new Error(body?.error || `Sorry, your message could not be sent. Please try again later.`);
+	}
 };
 
 export const useSendEmail = () => {
 	const plausible = usePlausible();
-	const toasts = useToasts();
-	return useMutation((emailData: EmailData) => sendEmail(emailData), {
-		onError: (error: any) => {
-			const apiMessage = error?.response?.data?.error || error.message || `An error occurred`;
-			toasts.addToast(apiMessage, { appearance: `error` });
-		},
+	const addToast = useToasts(state => state.addToast);
+	return useMutation({
+		mutationFn: sendEmail,
+		onError: error => addToast(error.message, `error`),
 		onSuccess: () => {
 			// Matches the goal in Plausible's settings for caleblovell.com
 			plausible(`Contact Message Sent`);
-			toasts.addToast(`Email Sent! Thanks for reaching out. I'll respond as soon as possible!`, { appearance: `success` });
+			addToast(`Email Sent! Thanks for reaching out. I'll respond as soon as possible!`, `success`);
 		},
 	});
 };

@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
+/* eslint-disable @typescript-eslint/no-require-imports */
 const { fontFamily } = require(`tailwindcss/defaultTheme`);
 const { orange } = require(`tailwindcss/colors`);
 
@@ -18,5 +18,4 @@ module.exports = {
 			},
 		},
 	},
-	plugins: [require(`@tailwindcss/line-clamp`)],
 };

@@ -18,7 +18,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx tsc
+      - run: npm run ts
       - run: npx eslint src tests --ext ts,tsx,js
       - run: npm test
       - run: npm run build
