@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { usePlausible } from 'next-plausible';
 import { useMutation } from 'react-query';
 import { useToasts } from 'react-toast-notifications';
 
@@ -20,6 +21,7 @@ const sendEmail = async (emailData: EmailData) => {
 };
 
 export const useSendEmail = () => {
+	const plausible = usePlausible();
 	const toasts = useToasts();
 	return useMutation((emailData: EmailData) => sendEmail(emailData), {
 		onError: (error: any) => {
@@ -27,6 +29,8 @@ export const useSendEmail = () => {
 			toasts.addToast(apiMessage, { appearance: `error` });
 		},
 		onSuccess: () => {
+			// Matches the goal in Plausible's settings for caleblovell.com
+			plausible(`Contact Message Sent`);
 			toasts.addToast(`Email Sent! Thanks for reaching out. I'll respond as soon as possible!`, { appearance: `success` });
 		},
 	});
