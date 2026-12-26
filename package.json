@@ -17,7 +17,7 @@
 		"@heroicons/react": "^1.0.4",
 		"@hookform/resolvers": "^5.2.2",
 		"@icons-pack/react-simple-icons": "^7.2.0",
-		"@sentry/nextjs": "^6.19.6",
+		"@sentry/nextjs": "^7.120.4",
 		"@tailwindcss/line-clamp": "^0.2.2",
 		"axios": "^0.22.0",
 		"cross-env": "^7.0.3",

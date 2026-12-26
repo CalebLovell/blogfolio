@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
+import * as Sentry from '@sentry/nextjs';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { MailOptions } from 'nodemailer-mailgun-transport';
 import { z } from 'zod';
 
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	const schema = z.object({
 		name: z.string().min(1),
 		email: z.email(),
@@ -37,13 +38,10 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 			html: `<div><p>From: ${name}</p><p>Email: ${email}</p><p><b>Prompt: ${prompt}</b></p><p><p>${message}</p>Reply to: ${email}</p></div>`,
 		};
 
-		transport.sendMail(mail, (error, response) => {
-			if (error) {
-				console.log(error.message);
-				res.status(500).send({ error });
-			} else res.status(200).send({ message: response });
-		});
-	} catch (err) {
-		res.status(500).send({ error: err });
+		const response = await transport.sendMail(mail);
+		return res.status(200).send({ message: response });
+	} catch (error) {
+		Sentry.captureException(error);
+		return res.status(500).send({ error: `Sorry, your message could not be sent. Please try again later.` });
 	}
 }
