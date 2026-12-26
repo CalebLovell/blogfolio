@@ -1,9 +1,7 @@
-import { HeroSection } from '@components/HeroSection';
 import { MusicList } from '@components/MusicList';
-import { PageWrapper } from '@components/PageWrapper';
+import { container, PageTitle, SiteLayout } from '@components/site/SiteLayout';
 import { music } from '@utils/music';
 import { Lottie } from 'lottie-react';
-import * as React from 'react';
 
 import beat from '../../../public/lottie/beat.json';
 
@@ -12,20 +10,21 @@ const metadata = {
 	description: `Top 10 lists for my favorite music genres`,
 };
 
+// One for each genre, in the order of utils/music.ts
+const headerColors = [`bg-[#3b1c6b] text-white`, `bg-[#f5c542] text-ink`];
+
 export default function Music() {
 	return (
-		<PageWrapper metadata={metadata}>
-			<HeroSection title='Music Corner' subtitle='A few top ten lists for my favorite music genres' />
-			<div className='flex justify-center'>
-				<section className='max-w-4xl w-full px-3 my-2 space-y-2 md:my-2 md:px-5 md:space-y-4'>
-					{music.map((list, i) => (
-						<React.Fragment key={list.genre}>
-							<MusicList list={list} />
-							{i !== music.length - 1 ? <Lottie src={beat} autoplay loop className='h-10' /> : null}
-						</React.Fragment>
-					))}
-				</section>
+		<SiteLayout metadata={metadata}>
+			<PageTitle title='Music Corner'>
+				<p>A few top ten lists for my favorite music genres</p>
+				<Lottie src={beat} autoplay loop className='h-10 mt-6 w-fit' />
+			</PageTitle>
+			<div className={`${container} grid items-start gap-10 pb-16 lg:grid-cols-2 lg:pb-24`}>
+				{music.map((list, i) => (
+					<MusicList key={list.genre} list={list} headerColor={headerColors[i % headerColors.length]} />
+				))}
 			</div>
-		</PageWrapper>
+		</SiteLayout>
 	);
 }

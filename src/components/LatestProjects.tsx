@@ -1,7 +1,7 @@
+import { HomeProject } from '@utils/homeProjects';
 import Image from 'next/image';
-import { Project } from 'pages/portfolio';
 
-export const LatestProjects = ({ projects }: { projects: Project[] }) => {
+export const LatestProjects = ({ projects }: { projects: HomeProject[] }) => {
 	return (
 		<div className='w-full'>
 			<h3 className='my-4 text-2xl font-semibold tracking-tight text-gray-200'>Latest Projects</h3>
@@ -14,7 +14,7 @@ export const LatestProjects = ({ projects }: { projects: Project[] }) => {
 	);
 };
 
-const ProjectPreview = ({ project }: { project: Project }) => {
+const ProjectPreview = ({ project }: { project: HomeProject }) => {
 	return (
 		<li
 			key={project.title}

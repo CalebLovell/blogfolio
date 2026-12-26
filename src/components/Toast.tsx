@@ -27,12 +27,12 @@ export const Toast = ({ appearance, onDismiss, children }: Props) => {
 			>
 				<div className='flex items-center py-2 pl-4'>
 					<div>{renderIcon(appearance)}</div>
-					<p className={`mx-4 font-medium ${getTextColor400(appearance)}`}>{children}</p>
+					<p className={`mx-4 font-medium ${getTextColor(appearance)}`}>{children}</p>
 				</div>
 				<div className='py-2 pr-4'>
 					<button
 						onClick={() => onDismiss()}
-						className={`p-1 ${getBgColor100(appearance)} rounded-md ${getTextColor500(appearance)} ${getHoverBgColor100(
+						className={`p-1 ${getBgColor100(appearance)} rounded-md ${getTextColor(appearance)} ${getHoverBgColor100(
 							appearance
 						)} focus:outline-none focus:ring-2 focus:ring-offset-2 ${getFocusRingColor100(appearance)} ${getFocusRingColor600(appearance)}`}
 					>
@@ -110,41 +110,28 @@ const getBorderColor400 = appearance => {
 	}
 };
 
-const getTextColor400 = appearance => {
+const getTextColor = appearance => {
 	switch (appearance) {
 		case `info`:
-			return `text-blue-400`;
+			return `text-blue-800`;
 		case `success`:
-			return `text-green-400`;
+			return `text-green-800`;
 		case `warning`:
-			return `text-yellow-400`;
+			return `text-yellow-800`;
 		case `error`:
-			return `text-red-400`;
-	}
-};
-
-const getTextColor500 = appearance => {
-	switch (appearance) {
-		case `info`:
-			return `text-blue-500`;
-		case `success`:
-			return `text-green-500`;
-		case `warning`:
-			return `text-yellow-500`;
-		case `error`:
-			return `text-red-500`;
+			return `text-red-800`;
 	}
 };
 
 const renderIcon = appearance => {
 	switch (appearance) {
 		case `info`:
-			return <InformationCircleIcon className={`w-6 h-6 ${getTextColor400(appearance)}`} />;
+			return <InformationCircleIcon className={`w-6 h-6 ${getTextColor(appearance)}`} />;
 		case `success`:
-			return <CheckCircleIcon className={`w-6 h-6 ${getTextColor400(appearance)}`} />;
+			return <CheckCircleIcon className={`w-6 h-6 ${getTextColor(appearance)}`} />;
 		case `warning`:
-			return <ExclamationIcon className={`w-6 h-6 pt-0.5 ${getTextColor400(appearance)}`} />;
+			return <ExclamationIcon className={`w-6 h-6 pt-0.5 ${getTextColor(appearance)}`} />;
 		case `error`:
-			return <XCircleIcon className={`w-6 h-6 ${getTextColor400(appearance)}`} />;
+			return <XCircleIcon className={`w-6 h-6 ${getTextColor(appearance)}`} />;
 	}
 };
