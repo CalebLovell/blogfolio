@@ -24,8 +24,9 @@ module.exports = withSentryConfig(
 		errorHandler: error => console.warn(`Sentry: ${error.message}`),
 	},
 	{
-		// Browser errors go through our own server, because ad blockers block requests to Sentry
-		tunnelRoute: `/monitoring`,
+		// Browser errors go through our own server, because ad blockers block requests to Sentry.
+		// They also block `/monitoring`, the path that Sentry's documentation suggests.
+		tunnelRoute: `/error-reports`,
 		hideSourceMaps: true,
 	}
 );
