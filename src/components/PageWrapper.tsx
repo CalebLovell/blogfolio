@@ -25,6 +25,8 @@ export const PageWrapper: React.FC<Props> = ({ metadata, children }) => {
 		...metadata,
 	};
 	const { title, description, image } = defaultMetadata;
+	// Without the query, so that search engines see one address for each page
+	const pageUrl = `https://www.caleblovell.com${router.asPath.split(/[?#]/)[0]}`;
 	const imageUrl = encodeURI(`https://www.caleblovell.com${image}`);
 
 	return (
@@ -35,8 +37,8 @@ export const PageWrapper: React.FC<Props> = ({ metadata, children }) => {
 					<meta name='description' content={description} />
 					<meta property='og:title' content={title} />
 					<meta property='og:description' content={description} />
-					<meta property='og:url' content={`https://www.caleblovell.com${router.asPath}`} />
-					<link rel='canonical' href={`https://www.caleblovell.com${router.asPath}`} />
+					<meta property='og:url' content={pageUrl} />
+					<link rel='canonical' href={pageUrl} />
 					<meta property='og:site_name' content='Caleb Lovell' />
 					<meta property='og:type' content='website' />
 					<meta property='og:image' content={imageUrl} />
