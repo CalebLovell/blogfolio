@@ -5,7 +5,7 @@ export const BlogPreview = ({ post }: { post: Blog }) => {
 	return (
 		<a
 			className='transition duration-150 ease-in-out rounded-md hover:scale-105 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-4 focus:ring-offset-gray-800'
-			href={`blog/${post.slug}`}
+			href={`/blog/${post.slug}`}
 		>
 			<article key={post.title} className='flex flex-col h-full overflow-hidden rounded-md'>
 				<div className='w-full overflow-hidden'>
@@ -14,8 +14,6 @@ export const BlogPreview = ({ post }: { post: Blog }) => {
 						width={360}
 						height={220}
 						alt={post.image.alt}
-						placeholder='blur'
-						blurDataURL={`/${post.image.url.substring(2)}`}
 						layout='responsive'
 						objectFit='cover'
 					/>
@@ -28,7 +26,7 @@ export const BlogPreview = ({ post }: { post: Blog }) => {
 							))}
 						</p>
 						<div className='block mt-2'>
-							<h1 className='text-xl font-semibold text-gray-200'>{post.title}</h1>
+							<h2 className='text-xl font-semibold text-gray-200'>{post.title}</h2>
 							<p className='mt-3 text-base text-gray-400'>{post.description}</p>
 						</div>
 					</section>

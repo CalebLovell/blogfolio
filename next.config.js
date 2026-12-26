@@ -3,6 +3,14 @@ const { withSentryConfig } = require(`@sentry/nextjs`);
 
 const nextConfig = {
 	reactStrictMode: true,
+	experimental: {
+		// Loads only the icons that a page uses. Without this, every icon in the package is sent to visitors.
+		modularizeImports: {
+			'@icons-pack/react-simple-icons': {
+				transform: `@icons-pack/react-simple-icons/icons/{{member}}.cjs`,
+			},
+		},
+	},
 	async redirects() {
 		return [
 			{

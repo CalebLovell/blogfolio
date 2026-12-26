@@ -1,25 +1,38 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
 import * as Sentry from '@sentry/nextjs';
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { MailOptions } from 'nodemailer-mailgun-transport';
+import nodemailer, { SendMailOptions } from 'nodemailer';
 import { z } from 'zod';
 
+// The longest name, email and message match the limits in the form
+const schema = z.object({
+	name: z.string().trim().min(1).max(100),
+	email: z.email().max(100),
+	message: z.string().trim().min(1).max(2000),
+	prompt: z.string().min(1).max(200),
+	// Hidden from people, so only bots fill it in
+	website: z.string().optional(),
+});
+
+const escapeHtml = (text: string) =>
+	text.replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`).replace(/"/g, `&quot;`).replace(/'/g, `&#39;`);
+
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-	const schema = z.object({
-		name: z.string().min(1),
-		email: z.email(),
-		message: z.string().min(1),
-		prompt: z.string().min(1),
-	});
+	if (req.method !== `POST`) {
+		res.setHeader(`Allow`, `POST`);
+		return res.status(405).send({ error: `Method not allowed` });
+	}
 
 	const result = schema.safeParse(req.body);
 	if (!result.success) {
-		return res.status(400).send({ error: z.prettifyError(result.error) });
+		return res.status(400).send({ error: `Please fill in your name, a valid email address and a message.` });
 	}
 
-	try {
-		const nodemailer = require(`nodemailer`);
+	const { name, email, message, prompt, website } = result.data;
 
+	// Answers as if it worked, so that the bot doesn't try again
+	if (website) return res.status(200).send({ message: `Sent` });
+
+	try {
 		const transport = nodemailer.createTransport({
 			service: `gmail`,
 			auth: {
@@ -28,18 +41,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			},
 		});
 
-		const { name, email, message, prompt } = result.data;
-
-		const mail: MailOptions = {
+		const mail: SendMailOptions = {
+			replyTo: email,
 			from: `caleblovell1@gmail.com`,
 			to: `caleblovell1@gmail.com`,
 			subject: `Message From ${name}`,
-			text: `Prompt: ${prompt} Message: ${message} | Sent from: ${email}`,
-			html: `<div><p>From: ${name}</p><p>Email: ${email}</p><p><b>Prompt: ${prompt}</b></p><p><p>${message}</p>Reply to: ${email}</p></div>`,
+			text: `From: ${name}\nEmail: ${email}\nPrompt: ${prompt}\n\n${message}`,
+			html: `<div><p>From: ${escapeHtml(name)}</p><p>Email: ${escapeHtml(email)}</p><p><b>Prompt: ${escapeHtml(
+				prompt
+			)}</b></p><p style="white-space: pre-wrap">${escapeHtml(message)}</p></div>`,
 		};
 
-		const response = await transport.sendMail(mail);
-		return res.status(200).send({ message: response });
+		await transport.sendMail(mail);
+		return res.status(200).send({ message: `Sent` });
 	} catch (error) {
 		Sentry.captureException(error);
 		return res.status(500).send({ error: `Sorry, your message could not be sent. Please try again later.` });

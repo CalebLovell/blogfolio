@@ -25,12 +25,13 @@ const metadata = {
 
 export default function Contact() {
 	const [prompts, setPrompts] = React.useState(chatPrompts);
-	const [selectedPrompt, setSelectedPrompt] = React.useState(chatPrompts[0]);
+	const [selectedPrompt, setSelectedPrompt] = React.useState(chatPrompts[0].message);
 	const { handleSubmit, register, reset } = useForm({
 		defaultValues: {
 			name: ``,
 			email: ``,
 			message: ``,
+			website: ``,
 		},
 	});
 
@@ -42,7 +43,7 @@ export default function Contact() {
 			{
 				onSuccess: () => {
 					reset();
-					setSelectedPrompt(chatPrompts[0]);
+					setSelectedPrompt(prompts[0].message);
 				},
 			}
 		);
@@ -63,6 +64,7 @@ export default function Contact() {
 							}`}
 							onClick={() => {
 								setPrompts(chatPrompts);
+								setSelectedPrompt(chatPrompts[0].message);
 							}}
 						>
 							Just Say Hi
@@ -73,6 +75,7 @@ export default function Contact() {
 							}`}
 							onClick={() => {
 								setPrompts(workPrompts);
+								setSelectedPrompt(workPrompts[0].message);
 							}}
 						>
 							Work With Me
@@ -87,6 +90,7 @@ export default function Contact() {
 							</label>
 							<input
 								{...register(`name`)}
+								id='name'
 								name='name'
 								className='w-full p-2 mt-2 text-gray-200 placeholder-gray-400 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-0 focus:ring-red-600 focus:border-red-600 sm:text-sm'
 								placeholder='Your name'
@@ -101,6 +105,7 @@ export default function Contact() {
 							</label>
 							<input
 								{...register(`email`)}
+								id='email'
 								name='email'
 								className='w-full p-2 mt-2 text-gray-200 placeholder-gray-400 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-0 focus:ring-red-600 focus:border-red-600 sm:text-sm'
 								placeholder='Your email'
@@ -155,19 +160,24 @@ export default function Contact() {
 							</label>
 							<textarea
 								{...register(`message`)}
+								id='message'
 								name='message'
 								className='w-full p-2 mt-2 text-gray-200 placeholder-gray-400 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-0 focus:ring-red-600 focus:border-red-600 sm:text-sm'
 								placeholder='Your message'
-								aria-labelledby='message'
+								required
 								rows={5}
 								maxLength={2000}
 							/>
+						</div>
+						{/* People can't see this field, but bots fill it in. The API ignores messages that have it. */}
+						<div className='hidden' aria-hidden='true'>
+							<label htmlFor='website'>Leave this empty</label>
+							<input {...register(`website`)} id='website' type='text' tabIndex={-1} autoComplete='off' />
 						</div>
 						<button
 							type='submit'
 							disabled={isLoading}
 							className='inline-flex items-center px-4 py-2 mt-4 text-sm font-medium leading-4 text-white bg-gray-800 border-2 border-gray-800 rounded-md hover:bg-red-700 hover:border-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 focus:ring-offset-gray-800'
-							onSubmit={onSubmit}
 						>
 							Submit
 							{isLoading && <LoadingSpinner />}

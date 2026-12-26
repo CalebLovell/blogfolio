@@ -1,5 +1,6 @@
 import { SiYoutube } from '@icons-pack/react-simple-icons';
 import { MusicListType } from '@utils/music';
+import Image from 'next/image';
 
 type Props = {
 	list: MusicListType[0];
@@ -29,9 +30,11 @@ export const MusicList = ({ list }: Props) => {
 							className='flex justify-between px-4 py-3 transition duration-75 ease-in-out group hover:bg-gray-700 focus-within:ring-2 focus:outline-none focus-within:ring-inset focus-within:ring-red-600'
 						>
 							<div className='flex'>
-								<div className='pr-4'>
-									<img
-										className='h-12 w-12 flex-none rounded-full bg-gray-800'
+								<div className='flex pr-4'>
+									<Image
+										width={48}
+										height={48}
+										className='flex-none object-cover rounded-full bg-gray-800'
 										src={song.artist.url}
 										alt={`${song.artist.name} profile pic`}
 									/>

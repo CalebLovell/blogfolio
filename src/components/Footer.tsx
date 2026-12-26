@@ -45,15 +45,15 @@ export const Footer = () => {
 		<footer className='flex flex-col items-center w-full p-5 space-y-6 max-w-7xl mb-2 sm:mb-0'>
 			<div className='flex flex-col w-full justify-evenly md:flex-row md:items-center md:justify-between'>
 				<p className='hidden text-base text-center text-gray-200 md:block'>
-					Built with Next.js, TailwindCSS and MDX.
+					Built with Next.js, TailwindCSS and MDX.{` `}
 					<a
-						href='https://github.com/CalebLovell/website'
-						className='p-1 text-red-500 rounded-md hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-gray-800'
+						href='https://github.com/CalebLovell/blogfolio'
+						className='text-red-500 rounded-md hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-gray-800'
 						target='_blank'
 						rel='noreferrer'
 					>
 						Click here
-					</a>
+					</a>{` `}
 					to see the code!
 				</p>
 				<div className='flex items-center justify-center space-x-6 md:mt-0'>
