@@ -79,7 +79,7 @@ export const techlessProjects = projects.map(x => ({ ...x, tech: null }));
 
 const metadata = {
 	title: `Caleb Lovell's Projects Portfolio`,
-	description: `Check out some of the website I've built`,
+	description: `Check out some of the websites I've built`,
 };
 
 export default function Portfolio() {
