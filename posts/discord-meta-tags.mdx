@@ -6,7 +6,7 @@ slug: 'discord-meta-tags'
 tags: ['Tech']
 image: { url: './discord.jpg', alt: 'discord logo' }
 publishedAt: 'Oct 7th, 2021'
-updatedAt: 'Oct 7th, 2021'
+updatedAt: 'Dec 26th, 2026'
 readingTime: '2 minutes'
 ---
 
@@ -16,21 +16,31 @@ If you are trying to share a website on social media, you will need to add `<met
 
 ### Explanation
 
-As far as I know, there is no public documentation from Discord on how to set up `<meta` tags that work on their service. The only thing I have found is this [tweet](https://twitter.com/discord/status/952834253842153472) which confirms that they follow the standard [Open Graph Protocol](https://ogp.me/).
+When I first wrote this, there was no public documentation from Discord on how any of this worked. Now there is! You can read [their guide to link previews](https://docs.discord.com/developers/link-previews/overview), and it's a lot better than guessing.
 
-However, if you just use the regular `<meta>` tags, your image might look weird or not show up at all on Discord. That may be because Discord actually uses Twitter's unique tags that they document [here](https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/markup).
+The short version is that Discord reads the standard [Open Graph](https://ogp.me/) tags (the ones that start with `og:`), and also Twitter's version of the same tags (the ones that start with `twitter:`). You don't need both for the title, description and image, so I would just use the Open Graph ones, since most other sites understand them too.
 
-That's actually great news, because in my opinion, Twitter actually has a better system for customizing your website's shareable preview. You'll want to read through the docs yourself to make it work exactly right, but basically you can choose between different sized previews.
+The one Twitter tag you really do want is `twitter:card`, because it controls the size of your image. If you leave it out, Discord shows a small image next to your text. If you set it to `summary_large_image`, you get a big image below the text instead.
 
 ### Example
 
-##### `<meta name='twitter:card' content='summary' />`
-##### `<meta name='twitter:site' content='@YourTwitterUsername' />`
-##### `<meta name='twitter:title' content='Example Webpage Title' />`
-##### `<meta name='twitter:description' content='Example Webpage Description' />`
-##### `<meta name='twitter:image' content='/path_to_your_preview_image.png' />`
-##### `<meta name='twitter:image:alt' content='alt text of your image' />`
+##### `<meta property='og:site_name' content='Example Website' />`
+##### `<meta property='og:title' content='Example Webpage Title' />`
+##### `<meta property='og:description' content='Example Webpage Description' />`
+##### `<meta property='og:image' content='https://example.com/your_preview_image.png' />`
+##### `<meta property='og:image:alt' content='alt text of your image' />`
+##### `<meta name='twitter:card' content='summary_large_image' />`
+##### `<meta name='theme-color' content='#5865F2' />`
+
+That last one is optional, but it sets the accent color of the preview, which is a nice touch.
+
+### If It Still Doesn't Work
+
+-  Discord doesn't run JavaScript, so the tags need to be in the HTML that your server sends. If your site adds them in the browser, Discord will never see them
+-  Previews are cached for about 30 minutes. Add something like `?v=2` to the end of your link to get a fresh one
+-  Use the full address of your image, starting with `https://`
+-  Paste your link into Discord's [Embed Debugger](https://discord.com/developers/embeds) to see exactly which tags it found
 
 ### Summary
 
-If you aren't using Twitter's special meta tags on your site, you won't be able to show images as expected on Discord.
+Use the Open Graph tags for your content, add `twitter:card` to pick the image size, and your website should look great on Discord.
