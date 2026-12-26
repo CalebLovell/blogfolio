@@ -14,7 +14,7 @@ readingTime: '10 minutes'
 
 In May of 2017, I graduated university with a degree in Political Science. Thus marks the last time I have ever used my degree in any practical way. Despite my love for politics, the Spanish and Portuguese languages, and an obsession with Latin American history, I have yet to ever put them to much professional use.
 
-This project is a continuation of that trend! I have now spent hundreds of hours building this website, which I know full well only a handful of people will ever glance at, much less somehow justify the effort it took to create. And I did it on my own time, for no money! Oops. 😅
+This project is a continuation of that trend! I have now spent hundreds of hours building [this website](https://latamap.com), which I know full well only a handful of people will ever glance at, much less somehow justify the effort it took to create. And I did it on my own time, for no money! Oops. 😅
 
 But that's ok, because I had a ton of fun making it anyways! I encountered all kinds of challenges, both technical and product related, so I will discuss both in depth here for whoever is sick enough in the head to be interested (hi dad!).
 
@@ -44,9 +44,9 @@ And if not, I cheated by combining "Center" and "Independent" into one big categ
 
 I also ended up adding a "Military" category that I had tried to resist adding since the beginning. "The Military" is listed as the official political party affiliation for hundreds of leaders, and that's about as meaningless a category as "Independent".
 
-But I came to realize, especially in the early history of LATAM, it's actually the most accurate descriptor for a particular kind of President - one who is essentially a figurehead for leading a non-partisan government, but that isn't clearly biased along the traditional right-left spectrum. So I ended up using that for much of the early history when generals were leading revolutions and establishing post-colonials governments, but not actually ruling in some kind of obviously political way.
+But I came to realize, especially in the early history of LATAM, it's actually the most accurate descriptor for a particular kind of President - one who is essentially a figurehead for leading a non-partisan government, but that isn't clearly biased along the traditional right-left spectrum. So I ended up using that for much of the early history when generals were leading revolutions and establishing post-colonial governments, but not actually ruling in some kind of obviously political way.
 
-But it's worth noting I definitely did NOT use it all the time. For instance, Augusto Pinochet technically belonged to no political party other than "The Military". But of course, his rule is one of the most recognizably partisan rules in Latin American history, so I took the liberty of placing him in the far-right cateogry anyways, despite what Wikipedia said.
+But it's worth noting I definitely did NOT use it all the time. For instance, Augusto Pinochet technically belonged to no political party other than "The Military". But of course, his rule is one of the most recognizably partisan rules in Latin American history, so I took the liberty of placing him in the far-right category anyways, despite what Wikipedia said.
 
 So to sum it all up... how did I find all this data? Painstakingly! And not infrequently... I didn't! I had to make it up based on my own estimation. As the official recipient of a highly prestigious Bachelor of Arts in Political Science, you'll just have to accept my research as unquestionable fact, like all good historians and scientists must. 😌
 
@@ -58,9 +58,9 @@ First, I used D3.js to render the map. There really isn't any better option when
 
 But if you want to build something custom, using anything other than D3 just seems like a waste of time. So, once I found the correct GeoJSON data to render the countries and borders in the way I wanted, I used the handy topojson-client library to mold the GeoJSON data into svg-usable feature coordinates.
 
-After that, I did actually do something semi-controversial. Once the map's project is generated with D3, I hand control over to React (in the Remix framework) to build out the components and interactivity. You can absolutely do all of this in vanilla D3 - in fact, pretty much every example I come across does that.
+After that, I did actually do something semi-controversial. Once the map's projection is generated with D3, I hand control over to React (in the Remix framework) to build out the components and interactivity. You can absolutely do all of this in vanilla D3 - in fact, pretty much every example I come across does that.
 
-But I like React, and I use it for everything else anyways, so I enjoy handing control of the actual DOM to React instead of D3. From there, I could easily create the color scheme, labels, and interactivity for every individual country how I wanted. Then I hooked it all up to a little state management with Zustand to keep track of the selected date and country in a global location, and voilá!
+But I like React, and I use it for everything else anyways, so I enjoy handing control of the actual DOM to React instead of D3. From there, I could easily create the color scheme, labels, and interactivity for every individual country how I wanted. Then I hooked it all up to a little state management with Zustand to keep track of the selected date and country in a global location, and voilà!
 
 Worth noting: if you are a Remix fan, you might be wanting to vomit at the idea of using global client state like I did. I also kind of hate it. Buuuut, I tried to make it work with just nested routes and url state, and it just wasn't a good user experience. I wanted users to be able to drag the timeline quickly, and watch the colors change instantly, so writing to the url introduced just a little too much latency to justify.
 
