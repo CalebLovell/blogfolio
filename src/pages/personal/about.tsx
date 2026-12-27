@@ -47,7 +47,7 @@ export default function About() {
 						</p>
 					</div>
 				</section>
-				<LatestPages without='/personal/about' />
+				<LatestPages />
 			</div>
 		</PageWrapper>
 	);
