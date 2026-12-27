@@ -22,10 +22,12 @@ const getEntry = (slug: string) => groups[slug.normalize(`NFC`)] ?? { group: `No
 export const getGroup = (slug: string) => getEntry(slug).group;
 export const getProjectSlug = (slug: string) => getEntry(slug).project ?? null;
 
+export const isListed = (post: Blog) => !getEntry(post.slug).unlisted;
+
 export const groupPosts = (posts: Blog[]) =>
 	([`Projects`, `Places`, `Notes`] as const).map(name => ({
 		name,
-		posts: posts.filter(post => getGroup(post.slug) === name && !getEntry(post.slug).unlisted).sort((a, b) => b.index - a.index),
+		posts: posts.filter(post => getGroup(post.slug) === name && isListed(post)).sort((a, b) => b.index - a.index),
 	}));
 
 // The other posts in the same group

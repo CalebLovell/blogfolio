@@ -1,3 +1,4 @@
+import { jobTitle } from '@utils/me';
 import Image from 'next/image';
 
 export const ProfileCard = () => {
@@ -6,7 +7,7 @@ export const ProfileCard = () => {
 			<Image className='object-cover rounded-full w-[60px] h-[60px]' height={60} width={60} src='/profile.jpg' alt='profile' />
 			<div className='ml-4'>
 				<p className='font-medium text-gray-200 text-md'>Caleb Lovell</p>
-				<p className='text-sm text-gray-400 truncate'>Frontend Engineer</p>
+				<p className='text-sm text-gray-400 truncate'>{jobTitle}</p>
 			</div>
 		</div>
 	);

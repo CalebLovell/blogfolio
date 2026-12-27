@@ -5,8 +5,15 @@ import { Project } from '@utils/projects';
 import Image from 'next/image';
 import NextLink from 'next/link';
 
-export const ProjectCard = ({ project, priority }: { project: Project; priority: boolean }) => {
-	const { slug, title, summary, screenshot, tech, action } = project;
+interface Props {
+	project: Project;
+	priority: boolean;
+	// For the home page, which leaves the details to the portfolio
+	short?: boolean;
+}
+
+export const ProjectCard = ({ project, priority, short }: Props) => {
+	const { slug, title, tagline, summary, screenshot, tech, action } = project;
 	return (
 		<article className='overflow-hidden bg-gray-800 border border-gray-700 rounded-md'>
 			<NextLink
@@ -26,8 +33,8 @@ export const ProjectCard = ({ project, priority }: { project: Project; priority:
 			</NextLink>
 			<div className='p-4 space-y-4 lg:p-6'>
 				<h2 className='text-3xl font-bold text-gray-200'>{title}</h2>
-				<p className='max-w-3xl text-base text-gray-200'>{summary}</p>
-				<TechLine tech={tech} />
+				<p className='max-w-3xl text-base text-gray-200'>{short ? tagline : summary}</p>
+				{!short && <TechLine tech={tech} />}
 				<div className='flex gap-4 pt-2'>
 					<ButtonLink href={`/portfolio/${slug}`}>
 						See Project
