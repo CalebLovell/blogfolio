@@ -25,11 +25,23 @@ jobs:
             --exclude x.com
             --exclude "archive\.(ph|today|is)"
             README.md
-            "posts/*.mdx"
             https://www.caleblovell.com
             https://www.caleblovell.com/portfolio
             https://www.caleblovell.com/personal/music
             https://www.caleblovell.com/contact
+      # Posts link to each other by the site's own addresses
+      - uses: lycheeverse/lychee-action@v2
+        if: always()
+        with:
+          args: >-
+            --base-url https://www.caleblovell.com
+            --max-retries 3
+            --accept 200..=299,403,429
+            --exclude linkedin.com
+            --exclude twitter.com
+            --exclude x.com
+            --exclude "archive\.(ph|today|is)"
+            "posts/*.mdx"
 
   all-browsers:
     runs-on: ubuntu-latest
