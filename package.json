@@ -21,7 +21,7 @@
 	},
 	"dependencies": {
 		"@heroicons/react": "^1.0.4",
-		"@icons-pack/react-simple-icons": "^10.2.0",
+		"@icons-pack/react-simple-icons": "^13.16.0",
 		"@sentry/nextjs": "^11.29.0",
 		"@tanstack/react-query": "^5.108.10",
 		"@vercel/speed-insights": "^2.1.1",
