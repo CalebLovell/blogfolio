@@ -62,9 +62,9 @@ export const Footer = () => {
 						target="_blank"
 						rel="noreferrer"
 					>
-						Click here
-					</a>{" "}
-					to see the code!
+						See the code
+					</a>
+					!
 				</p>
 				<div className="flex items-center justify-center space-x-6 md:mt-0">
 					{socials.map((x) => (

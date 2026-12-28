@@ -1,15 +1,7 @@
 import { Dropdown } from "@components/Dropdown";
-import {
-	BookOpenIcon,
-	ChatIcon,
-	FolderOpenIcon,
-	MapIcon,
-	MenuAlt2Icon,
-	MusicNoteIcon,
-} from "@heroicons/react/outline";
+import { MenuAlt2Icon } from "@heroicons/react/outline";
 import { useStore } from "@utils/store";
 import NextLink from "next/link";
-import type * as React from "react";
 
 export const Header = () => {
 	const isOpen = useStore((state) => state.sidebarIsOpen);
@@ -27,6 +19,8 @@ export const Header = () => {
 			</div>
 			<nav className="flex h-full items-center justify-between">
 				<button
+					type="button"
+					aria-expanded={isOpen}
 					className="block rounded-md p-2 text-center font-medium text-gray-200 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none sm:mx-2 sm:hidden lg:px-4"
 					onClick={() => setIsOpen(!isOpen)}
 				>
@@ -58,7 +52,6 @@ type LinkItem = {
 	type: `link`;
 	title: string;
 	href: string;
-	icon: React.ReactNode;
 };
 
 type DropdownItem = {
@@ -67,24 +60,21 @@ type DropdownItem = {
 	links: {
 		name: string;
 		href: string;
-		icon: React.ReactNode;
 	}[];
 };
 
 type NavItems = Array<LinkItem | DropdownItem>;
 
-export const desktopNavItems: NavItems = [
+const desktopNavItems: NavItems = [
 	{
 		type: "link",
 		title: "Blog",
 		href: "/blog",
-		icon: <BookOpenIcon className="h-6 w-6" />,
 	},
 	{
 		type: "link",
 		title: "Portfolio",
 		href: "/portfolio",
-		icon: <FolderOpenIcon className="h-6 w-6" />,
 	},
 	{
 		type: "dropdown",
@@ -93,17 +83,14 @@ export const desktopNavItems: NavItems = [
 			{
 				name: "Tech Stack",
 				href: "/personal/tech",
-				icon: <ChatIcon className="h-6 w-6" />,
 			},
 			{
 				name: "Travel",
 				href: "/personal/map",
-				icon: <MapIcon className="h-6 w-6" />,
 			},
 			{
 				name: "Music",
 				href: "/personal/music",
-				icon: <MusicNoteIcon className="h-6 w-6" />,
 			},
 		],
 	},
@@ -111,6 +98,5 @@ export const desktopNavItems: NavItems = [
 		type: "link",
 		title: "Contact",
 		href: "/contact",
-		icon: <ChatIcon className="h-6 w-6" />,
 	},
 ];

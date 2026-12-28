@@ -1,0 +1,39 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Etc/UTC"
+    # A bad upload is usually caught within days
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    groups:
+      # Security fixes, opened as soon as an advisory is published
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      # Weekly minor and patch bumps in one PR; majors get their own PRs
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "chore(deps)"
+    ignore:
+      # Should match the Node.js major the app runs on
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      actions:
+        patterns: ["*"]

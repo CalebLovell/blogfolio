@@ -2,6 +2,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Contact from "pages/contact";
+import type { ReactNode } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const mutate = vi.hoisted(() => vi.fn());
@@ -9,7 +10,7 @@ vi.mock("api/sendEmail", () => ({
 	useSendEmail: () => ({ mutate, isPending: false }),
 }));
 vi.mock("@components/PageWrapper", () => ({
-	PageWrapper: ({ children }) => <div>{children}</div>,
+	PageWrapper: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 
 beforeEach(() => {

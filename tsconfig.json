@@ -5,6 +5,7 @@
 			"@components/*": ["components/*"],
 			"@utils/*": ["utils/*"]
 		},
+		"allowImportingTsExtensions": true,
 		"allowJs": true,
 		"esModuleInterop": true,
 		"forceConsistentCasingInFileNames": true,
@@ -24,5 +25,5 @@
 		"incremental": true
 	},
 	"exclude": ["node_modules"],
-	"include": ["**/*.ts", "**/*.tsx"]
+	"include": ["**/*.ts", "**/*.mts", "**/*.tsx"]
 }

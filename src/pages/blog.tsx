@@ -28,8 +28,8 @@ export default function Blog({ blogs }: { blogs: Blog[] }) {
 				subtitle="All my articles on tech, languages, travel, etc"
 			/>
 			<section className="mx-3 my-4 grid max-w-none gap-5 sm:grid-cols-2 md:mx-5 lg:grid-cols-3">
-				{blogs?.map((post) => (
-					<BlogPreview key={post.title} post={post} />
+				{blogs.map((post, i) => (
+					<BlogPreview key={post.title} post={post} isFirst={i === 0} />
 				))}
 			</section>
 		</PageWrapper>

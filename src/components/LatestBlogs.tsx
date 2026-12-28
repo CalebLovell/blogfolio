@@ -27,7 +27,7 @@ export const LatestBlogs = ({ blogs }: { blogs: Blog[] }) => {
 								<p className="mr-3 text-lg font-medium text-gray-200">
 									{blog.title}
 								</p>
-								<p className="space-x-2 text-sm font-semibold text-red-600">
+								<p className="space-x-2 text-sm font-semibold text-red-400">
 									{blog.tags?.map((x) => (
 										<span key={x}>#{x}</span>
 									))}

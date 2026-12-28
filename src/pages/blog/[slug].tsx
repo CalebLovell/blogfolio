@@ -22,7 +22,7 @@ export const getStaticProps: GetStaticProps = async (context) => {
 	return { props: post };
 };
 
-export default function BlogPage({ meta, code }: { meta: Blog; code: any }) {
+export default function BlogPage({ meta, code }: { meta: Blog; code: string }) {
 	const metadata = {
 		title: meta.title,
 		description: meta.description,

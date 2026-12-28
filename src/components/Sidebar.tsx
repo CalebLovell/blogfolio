@@ -1,4 +1,3 @@
-import { Dialog, Transition } from "@headlessui/react";
 import {
 	BookOpenIcon,
 	ChatIcon,
@@ -16,79 +15,53 @@ import * as React from "react";
 export const Sidebar = () => {
 	const isOpen = useStore((state) => state.sidebarIsOpen);
 	const setIsOpen = useStore((state) => state.setSidebarIsOpen);
-	const initialFocusRef = React.useRef(null);
+	const dialog = React.useRef<HTMLDialogElement>(null);
+
+	React.useEffect(() => {
+		if (isOpen) dialog.current?.showModal();
+		else dialog.current?.close();
+	}, [isOpen]);
 
 	return (
-		<Transition.Root show={isOpen} as={React.Fragment}>
-			<Dialog
-				as="div"
-				initialFocus={initialFocusRef}
-				static
-				className="fixed inset-0 overflow-hidden"
-				open={isOpen}
-				onClose={setIsOpen}
-			>
-				<Transition.Child
-					as={React.Fragment}
-					enter="ease-in-out duration-500"
-					enterFrom="opacity-0"
-					enterTo="opacity-100"
-					leave="ease-in-out duration-500"
-					leaveFrom="opacity-100"
-					leaveTo="opacity-0"
-				>
-					<div
-						className="bg-opacity-75 absolute inset-0 mt-1 bg-gray-700 transition-opacity"
-						aria-hidden="true"
-					/>
-				</Transition.Child>
-				<div className="h-1 bg-gradient-to-r from-purple-400 via-pink-500 to-red-500" />
-				<div className="fixed inset-y-0 left-0 flex">
-					<Transition.Child
-						as={React.Fragment}
-						enter="transform transition ease-in-out duration-500"
-						enterFrom="-translate-x-full"
-						enterTo="translate-x-0"
-						leave="transform transition ease-in-out duration-500"
-						leaveFrom="translate-x-0"
-						leaveTo="-translate-x-full"
+		// biome-ignore lint/a11y/useKeyWithClickEvents: the browser already closes a dialog with the Escape key
+		<dialog
+			ref={dialog}
+			aria-label="Menu"
+			onClose={() => setIsOpen(false)}
+			onClick={(event) => {
+				// A click on the dialog itself, and not on something in it, is on the page behind it
+				if (event.target === event.currentTarget) setIsOpen(false);
+			}}
+			className="sidebar m-0 h-full max-h-none w-80 max-w-full bg-gray-900 p-0 text-gray-200"
+		>
+			<div className="flex h-full w-full flex-col items-end space-y-4 px-3 pt-3">
+				<div className="mt-2 mb-4 flex w-full items-center justify-end text-center font-medium text-gray-200">
+					<button
+						type="button"
+						onClick={() => setIsOpen(false)}
+						className="rounded-md p-2 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"
 					>
-						<Dialog.Panel
-							className="relative mt-1 flex w-80 flex-col items-end bg-gray-900 text-gray-200"
-							style={{ overflow: "hidden" }}
-						>
-							<div className="flex h-full w-full flex-col items-end space-y-4 px-3 pt-2">
-								<div className="mt-2 mb-4 flex w-full items-center justify-end text-center font-medium text-gray-200">
-									<button
-										onClick={() => setIsOpen(false)}
-										ref={initialFocusRef}
-										className="rounded-md p-2 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"
-									>
-										<span className="sr-only">Close sidebar nav</span>
-										<XIcon className="h-6 w-6" aria-hidden="true" />
-									</button>
-								</div>
-								{mobileNavItems.map((x) => (
-									<NextLink
-										href={x.href}
-										key={x.title}
-										className="flex w-full items-center justify-between rounded-md bg-gray-800 p-2 text-center font-medium text-gray-200 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"
-										onClick={() => setIsOpen(false)}
-									>
-										{x.title}
-										{x.icon}
-									</NextLink>
-								))}
-							</div>
-						</Dialog.Panel>
-					</Transition.Child>
+						<span className="sr-only">Close menu</span>
+						<XIcon className="h-6 w-6" aria-hidden="true" />
+					</button>
 				</div>
-			</Dialog>
-		</Transition.Root>
+				{mobileNavItems.map((x) => (
+					<NextLink
+						href={x.href}
+						key={x.title}
+						className="flex w-full items-center justify-between rounded-md bg-gray-800 p-2 text-center font-medium text-gray-200 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"
+						onClick={() => setIsOpen(false)}
+					>
+						{x.title}
+						{x.icon}
+					</NextLink>
+				))}
+			</div>
+		</dialog>
 	);
 };
 
-export const mobileNavItems = [
+const mobileNavItems = [
 	{
 		title: "Home",
 		href: "/",

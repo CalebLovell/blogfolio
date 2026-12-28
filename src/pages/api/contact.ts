@@ -32,11 +32,9 @@ export default async function handler(
 
 	const result = schema.safeParse(req.body);
 	if (!result.success) {
-		return res
-			.status(400)
-			.send({
-				error: "Please fill in your name, a valid email address and a message.",
-			});
+		return res.status(400).send({
+			error: "Please fill in your name, a valid email address and a message.",
+		});
 	}
 
 	const { name, email, message, prompt, website } = result.data;
@@ -68,10 +66,8 @@ export default async function handler(
 		return res.status(200).send({ message: "Sent" });
 	} catch (error) {
 		Sentry.captureException(error);
-		return res
-			.status(500)
-			.send({
-				error: "Sorry, your message could not be sent. Please try again later.",
-			});
+		return res.status(500).send({
+			error: "Sorry, your message could not be sent. Please try again later.",
+		});
 	}
 }

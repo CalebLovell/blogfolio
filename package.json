@@ -1,21 +1,25 @@
 {
-	"name": "website",
-	"version": "0.1.0",
+	"name": "blogfolio",
+	"description": "Caleb Lovell's personal website: a portfolio, a blog and a contact form",
 	"author": "Caleb Lovell",
-	"license": "MIT",
+	"private": true,
+	"license": "UNLICENSED",
+	"engines": {
+		"node": "24.x"
+	},
 	"scripts": {
 		"dev": "next dev",
+		"prebuild": "node scripts/generateSearchFiles.js",
 		"build": "next build",
-		"prebuild": "node scripts/generateSitemap.js",
-		"test": "vitest run",
 		"start": "next start",
-		"pretty": "prettier src --write",
-		"linty": "eslint src --fix",
+		"check": "biome check --write . && npm run ts",
 		"ts": "next typegen && tsc",
-		"clean": "npm run pretty && npm run linty && npm run ts"
+		"test": "vitest run",
+		"test:e2e": "npm run build && playwright test",
+		"icons": "node scripts/render-icons.mts",
+		"screenshots": "npm run build && node scripts/capture-screenshots.mts"
 	},
 	"dependencies": {
-		"@headlessui/react": "^2.2.10",
 		"@heroicons/react": "^1.0.4",
 		"@icons-pack/react-simple-icons": "^10.2.0",
 		"@sentry/nextjs": "^11.29.0",

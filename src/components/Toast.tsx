@@ -1,4 +1,3 @@
-import { Transition } from "@headlessui/react";
 import {
 	CheckCircleIcon,
 	ExclamationIcon,
@@ -16,44 +15,33 @@ type Props = {
 
 export const Toast = ({ appearance, onDismiss, children }: Props) => {
 	return (
-		<Transition
-			as="div"
-			show={true}
-			appear={true}
-			enter="transform ease-out duration-300 transition"
-			enterFrom="translate-y-2 opacity-0"
-			enterTo="translate-y-0 opacity-100"
-			leave="transition ease-in duration-100"
-			leaveFrom="opacity-100"
-			leaveTo="opacity-0"
+		<div
+			role="status"
+			className={`appear my-2 flex items-center justify-between rounded-lg border-l-4 ${getBorderColor400(appearance)} ${getBgColor100(appearance)}`}
 		>
-			<div
-				role="status"
-				className={`my-2 flex items-center justify-between rounded-lg border-l-4 ${getBorderColor400(appearance)} ${getBgColor100(appearance)}`}
-			>
-				<div className="flex items-center py-2 pl-4">
-					<div>{renderIcon(appearance)}</div>
-					<p className={`mx-4 font-medium ${getTextColor400(appearance)}`}>
-						{children}
-					</p>
-				</div>
-				<div className="py-2 pr-4">
-					<button
-						onClick={() => onDismiss()}
-						className={`p-1 ${getBgColor100(appearance)} rounded-md ${getTextColor500(appearance)} ${getHoverBgColor100(
-							appearance,
-						)} focus:ring-2 focus:ring-offset-2 focus:outline-none ${getFocusRingColor100(appearance)} ${getFocusRingColor600(appearance)}`}
-					>
-						<span className="sr-only">Dismiss</span>
-						<XIcon className="h-6 w-6" />
-					</button>
-				</div>
+			<div className="flex items-center py-2 pl-4">
+				<div>{renderIcon(appearance)}</div>
+				<p className={`mx-4 font-medium ${getTextColor400(appearance)}`}>
+					{children}
+				</p>
 			</div>
-		</Transition>
+			<div className="py-2 pr-4">
+				<button
+					type="button"
+					onClick={() => onDismiss()}
+					className={`p-1 ${getBgColor100(appearance)} rounded-md ${getTextColor500(appearance)} ${getHoverBgColor100(
+						appearance,
+					)} focus:ring-2 focus:ring-offset-2 focus:outline-none ${getFocusRingColor100(appearance)} ${getFocusRingColor600(appearance)}`}
+				>
+					<span className="sr-only">Dismiss</span>
+					<XIcon className="h-6 w-6" />
+				</button>
+			</div>
+		</div>
 	);
 };
 
-const getBgColor100 = (appearance) => {
+const getBgColor100 = (appearance: Appearance) => {
 	switch (appearance) {
 		case "info":
 			return "bg-blue-100";
@@ -66,7 +54,7 @@ const getBgColor100 = (appearance) => {
 	}
 };
 
-const getHoverBgColor100 = (appearance) => {
+const getHoverBgColor100 = (appearance: Appearance) => {
 	switch (appearance) {
 		case "info":
 			return "hover:bg-blue-100";
@@ -79,7 +67,7 @@ const getHoverBgColor100 = (appearance) => {
 	}
 };
 
-const getFocusRingColor100 = (appearance) => {
+const getFocusRingColor100 = (appearance: Appearance) => {
 	switch (appearance) {
 		case "info":
 			return "focus:ring-offset-bg-blue-100";
@@ -92,7 +80,7 @@ const getFocusRingColor100 = (appearance) => {
 	}
 };
 
-const getFocusRingColor600 = (appearance) => {
+const getFocusRingColor600 = (appearance: Appearance) => {
 	switch (appearance) {
 		case "info":
 			return "focus:ring-offset-bg-blue-600";
@@ -105,7 +93,7 @@ const getFocusRingColor600 = (appearance) => {
 	}
 };
 
-const getBorderColor400 = (appearance) => {
+const getBorderColor400 = (appearance: Appearance) => {
 	switch (appearance) {
 		case "info":
 			return "border-blue-400";
@@ -118,7 +106,7 @@ const getBorderColor400 = (appearance) => {
 	}
 };
 
-const getTextColor400 = (appearance) => {
+const getTextColor400 = (appearance: Appearance) => {
 	switch (appearance) {
 		case "info":
 			return "text-blue-400";
@@ -131,7 +119,7 @@ const getTextColor400 = (appearance) => {
 	}
 };
 
-const getTextColor500 = (appearance) => {
+const getTextColor500 = (appearance: Appearance) => {
 	switch (appearance) {
 		case "info":
 			return "text-blue-500";
@@ -144,7 +132,7 @@ const getTextColor500 = (appearance) => {
 	}
 };
 
-const renderIcon = (appearance) => {
+const renderIcon = (appearance: Appearance) => {
 	switch (appearance) {
 		case "info":
 			return (

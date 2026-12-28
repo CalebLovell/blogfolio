@@ -39,4 +39,9 @@ yarn-error.log*
 
 # Generated before each build
 /public/sitemap.xml
+/public/llms.txt
 *.tsbuildinfo
+
+# Playwright
+/test-results/
+/playwright-report/

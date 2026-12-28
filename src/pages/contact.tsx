@@ -1,10 +1,11 @@
 import { HeroSection } from "@components/HeroSection";
 import { LoadingSpinner } from "@components/LoadingSpinner";
 import { PageWrapper } from "@components/PageWrapper";
-import { RadioGroup } from "@headlessui/react";
-import { useSendEmail } from "api/sendEmail";
+import { type EmailData, useSendEmail } from "api/sendEmail";
 import * as React from "react";
 import { useForm } from "react-hook-form";
+
+type FormData = Omit<EmailData, "prompt">;
 
 const chatPrompts = [
 	{ id: 3, message: `Tell me about the project you're working on` },
@@ -28,7 +29,7 @@ export default function Contact() {
 	const [selectedPrompt, setSelectedPrompt] = React.useState(
 		chatPrompts[0].message,
 	);
-	const { handleSubmit, register, reset } = useForm({
+	const { handleSubmit, register, reset } = useForm<FormData>({
 		defaultValues: {
 			name: "",
 			email: "",
@@ -39,9 +40,9 @@ export default function Contact() {
 
 	const { mutate, isPending } = useSendEmail();
 
-	const onSubmit = (rawFormData: any) => {
+	const onSubmit = (formData: FormData) => {
 		mutate(
-			{ ...rawFormData, prompt: selectedPrompt },
+			{ ...formData, prompt: selectedPrompt },
 			{
 				onSuccess: () => {
 					reset();
@@ -50,10 +51,6 @@ export default function Contact() {
 			},
 		);
 	};
-
-	function classNames(...classes) {
-		return classes.filter(Boolean).join(" ");
-	}
 
 	return (
 		<PageWrapper metadata={metadata}>
@@ -64,6 +61,7 @@ export default function Contact() {
 				>
 					<div className="mt-4 flex rounded-md bg-gray-800 text-sm leading-none text-white">
 						<button
+							type="button"
 							className={`rounded-l-md px-3 py-3 transition-colors duration-150 ease-in hover:border-red-700 hover:bg-red-700 focus:z-10 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none sm:px-6 ${
 								prompts[0].id === 3 ? "bg-red-700" : "bg-gray-800"
 							}`}
@@ -75,6 +73,7 @@ export default function Contact() {
 							Just Say Hi
 						</button>
 						<button
+							type="button"
 							className={`rounded-r-md px-3 py-3 transition-colors duration-150 ease-in hover:border-red-700 hover:bg-red-700 focus:z-10 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none sm:px-6 ${
 								prompts[0].id === 0 ? "bg-red-700" : "bg-gray-800"
 							}`}
@@ -129,58 +128,35 @@ export default function Contact() {
 								maxLength={100}
 							/>
 						</div>
-						<RadioGroup value={selectedPrompt} onChange={setSelectedPrompt}>
-							<RadioGroup.Label className="text-base font-semibold text-gray-200">
+						<fieldset>
+							<legend className="text-base font-semibold text-gray-200">
 								Select a Prompt
-							</RadioGroup.Label>
+							</legend>
 							<div className="mt-2 -space-y-px divide-y divide-gray-700 rounded-md border border-gray-700 bg-gray-800">
-								{prompts.map((prompt, i) => (
-									<RadioGroup.Option
+								{prompts.map((prompt) => (
+									<label
 										key={prompt.id}
-										value={prompt.message}
-										className={({ checked }) =>
-											classNames(
-												i === 0 ? "rounded-tl-md rounded-tr-md" : "",
-												i === prompts.length - 1
-													? "rounded-bl-md rounded-br-md"
-													: "",
-												checked ? "bg-gray-700" : "",
-												"relative p-3 flex cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-0 focus:ring-red-600 focus:border-red-600",
-											)
-										}
+										className="relative flex cursor-pointer gap-4 p-3 text-sm font-normal text-gray-200 first:rounded-t-md last:rounded-b-md focus-within:ring-2 focus-within:ring-red-600 has-[:checked]:bg-gray-700"
 									>
-										{({ checked }) => (
-											<div className="flex space-x-4">
-												<div className="flex items-center">
-													<span
-														className={classNames(
-															checked
-																? "bg-red-600 border-gray-700 outline-none ring-2 ring-offset-1 ring-red-600 ring-offset-gray-700"
-																: "border-gray-500",
-															"h-4 w-4 mt-0.5 cursor-pointer rounded-full border flex items-center justify-center",
-														)}
-														aria-hidden="true"
-													>
-														<span
-															className={classNames(
-																checked ? "bg-gray-700" : "",
-																"rounded-full w-1.5 h-1.5",
-															)}
-														/>
-													</span>
-												</div>
-												<RadioGroup.Label
-													as="span"
-													className="block text-sm font-normal text-gray-200"
-												>
-													{prompt?.message}
-												</RadioGroup.Label>
-											</div>
-										)}
-									</RadioGroup.Option>
+										<input
+											type="radio"
+											name="prompt"
+											value={prompt.message}
+											checked={selectedPrompt === prompt.message}
+											onChange={() => setSelectedPrompt(prompt.message)}
+											className="peer sr-only"
+										/>
+										<span
+											className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-gray-500 peer-checked:border-gray-700 peer-checked:bg-red-600 peer-checked:ring-2 peer-checked:ring-red-600 peer-checked:ring-offset-1 peer-checked:ring-offset-gray-700 peer-checked:[&>span]:bg-gray-700"
+											aria-hidden="true"
+										>
+											<span className="h-1.5 w-1.5 rounded-full" />
+										</span>
+										<span>{prompt.message}</span>
+									</label>
 								))}
 							</div>
-						</RadioGroup>
+						</fieldset>
 						<div>
 							<label
 								htmlFor="message"

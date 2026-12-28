@@ -1,18 +1,22 @@
 import Image from "next/image";
 import type { Blog } from "pages/blog";
 
-export const BlogPreview = ({ post }: { post: Blog }) => {
+export const BlogPreview = ({
+	post,
+	isFirst,
+}: {
+	post: Blog;
+	isFirst: boolean;
+}) => {
 	return (
 		<a
 			className="rounded-md transition duration-150 ease-in-out hover:scale-105 focus:ring-2 focus:ring-red-600 focus:ring-offset-4 focus:ring-offset-gray-800 focus:outline-none"
 			href={`/blog/${post.slug}`}
 		>
-			<article
-				key={post.title}
-				className="flex h-full flex-col overflow-hidden rounded-md"
-			>
+			<article className="flex h-full flex-col overflow-hidden rounded-md">
 				<div className="w-full overflow-hidden">
 					<Image
+						priority={isFirst}
 						src={`/${post.image.url.substring(2)}`}
 						width={360}
 						height={220}
@@ -23,7 +27,7 @@ export const BlogPreview = ({ post }: { post: Blog }) => {
 				</div>
 				<div className="flex h-full flex-1 flex-col justify-between bg-gray-800 p-4">
 					<section className="flex-1">
-						<p className="space-x-2 text-sm font-medium text-red-600">
+						<p className="space-x-2 text-sm font-medium text-red-400">
 							{post.tags?.map((x) => (
 								<span key={x}>#{x}</span>
 							))}
@@ -48,7 +52,7 @@ export const BlogPreview = ({ post }: { post: Blog }) => {
 						</div>
 						<div className="ml-3">
 							<p className="text-sm font-medium text-gray-400">Caleb Lovell</p>
-							<div className="flex space-x-1 text-sm text-gray-500">
+							<div className="flex space-x-1 text-sm text-gray-400">
 								<time dateTime={post.publishedAt}>{post.publishedAt}</time>
 								<span aria-hidden="true">&middot;</span>
 								<span>{post.readingTime} to read</span>

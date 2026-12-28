@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
+import { trackEvent } from "@utils/analytics";
 import { useToasts } from "@utils/toasts";
-import { usePlausible } from "next-plausible";
 
 export interface EmailData {
 	name: string;
@@ -27,14 +27,12 @@ const sendEmail = async (emailData: EmailData) => {
 };
 
 export const useSendEmail = () => {
-	const plausible = usePlausible();
 	const addToast = useToasts((state) => state.addToast);
 	return useMutation({
 		mutationFn: sendEmail,
 		onError: (error) => addToast(error.message, "error"),
 		onSuccess: () => {
-			// Matches the goal in Plausible's settings for caleblovell.com
-			plausible("Contact Message Sent");
+			trackEvent("Contact Message Sent");
 			addToast(
 				`Email Sent! Thanks for reaching out. I'll respond as soon as possible!`,
 				"success",

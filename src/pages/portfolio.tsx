@@ -32,10 +32,10 @@ const projects: Project[] = [
 			"A map and timeline of the political history of Latin America. Choose a date to explore the political landscape of a particular year, or press play and watch the politics of the region evolve over the centuries.",
 		shortDescription: "Timeline map of Latin America",
 		image: {
-			url: "/latamap.png",
-			alt: "A screenshot of the map set to January 1st, 2023",
-			width: 1094,
-			height: 533,
+			url: "/projects/latamap.jpg",
+			alt: "The map on June 12th, 2023, with Colombia selected",
+			width: 1920,
+			height: 1080,
 		},
 		websiteUrl: "https://www.latamap.com/",
 		githubUrl: "https://github.com/CalebLovell/latamap",
@@ -55,10 +55,10 @@ const projects: Project[] = [
 			"A web app for making real-time, privacy-focused polls that you can share with your friends. You can vote with First Past The Post, Ranked Choice and STAR voting systems.",
 		shortDescription: "Create and share real-time polls",
 		image: {
-			url: "/steelpoll.png",
-			alt: "steelpoll results page",
-			width: 1094,
-			height: 684,
+			url: "/projects/steelpoll.jpg",
+			alt: "The results of a poll about where to eat on Friday, won by tacos",
+			width: 1920,
+			height: 1080,
 		},
 		websiteUrl: "https://www.steelpoll.com/",
 		githubUrl: "https://github.com/CalebLovell/steelpoll",
@@ -76,10 +76,10 @@ const projects: Project[] = [
 		description: `My personal website is what you are viewing right now! It's a blog, portfolio, contact form, and space for me to experiment with stuff.`,
 		shortDescription: "Portfolio and blog website",
 		image: {
-			url: "/blogfolio.png",
-			alt: `the website's home page`,
-			width: 1094,
-			height: 684,
+			url: "/projects/blogfolio.jpg",
+			alt: "The home page, with my latest projects",
+			width: 1920,
+			height: 1080,
 		},
 		websiteUrl: "https://www.caleblovell.com/",
 		githubUrl: "https://github.com/CalebLovell/blogfolio",
@@ -92,7 +92,11 @@ const projects: Project[] = [
 	},
 ];
 
-export const techlessProjects = projects.map((x) => ({ ...x, tech: null }));
+export type ProjectSummary = Omit<Project, "tech">;
+
+export const homeProjects: ProjectSummary[] = projects.map(
+	({ tech, ...summary }) => summary,
+);
 
 const metadata = {
 	title: `Caleb Lovell's Projects Portfolio`,
@@ -107,7 +111,7 @@ export default function Portfolio() {
 				<section className="my-2 max-w-4xl space-y-8 px-3 md:my-8 md:space-y-10 md:px-5">
 					{projects.map((x, index) => (
 						<Fragment key={x.title}>
-							<ProjectCard project={x} />
+							<ProjectCard project={x} isFirst={index === 0} />
 							{index !== projects.length - 1 && <ProjectDivider />}
 						</Fragment>
 					))}

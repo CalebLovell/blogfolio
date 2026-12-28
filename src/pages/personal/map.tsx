@@ -7,7 +7,7 @@ const metadata = {
 		"View some of the places I have lived and visited around the world.",
 };
 
-export default function Map() {
+export default function TravelMap() {
 	return (
 		<PageWrapper metadata={metadata}>
 			<div className="px-3 md:px-5" style={{ height: "100%" }}>

@@ -1,3 +1,4 @@
+import type { NextApiRequest, NextApiResponse } from "next";
 import nodemailer from "nodemailer";
 import handler from "pages/api/contact";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -13,12 +14,15 @@ const valid = {
 const sendMail = vi.fn();
 
 const send = async (body: unknown, method = "POST") => {
-	const res: any = {
+	const res = {
 		setHeader: vi.fn(),
-		status: vi.fn(() => res),
-		send: vi.fn(() => res),
+		status: vi.fn((_status: number) => res),
+		send: vi.fn((_body: { error?: string }) => res),
 	};
-	await handler({ method, body } as any, res);
+	await handler(
+		{ method, body } as NextApiRequest,
+		res as unknown as NextApiResponse,
+	);
 	return {
 		status: res.status.mock.calls[0][0],
 		body: res.send.mock.calls[0][0],
@@ -29,7 +33,9 @@ beforeEach(() => {
 	sendMail
 		.mockReset()
 		.mockResolvedValue({ envelope: { to: ["private@example.com"] } });
-	vi.spyOn(nodemailer, "createTransport").mockReturnValue({ sendMail } as any);
+	vi.spyOn(nodemailer, "createTransport").mockReturnValue({
+		sendMail,
+	} as unknown as ReturnType<typeof nodemailer.createTransport>);
 });
 
 describe("contact API", () => {

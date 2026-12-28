@@ -3,7 +3,13 @@ import { CodeIcon } from "@heroicons/react/solid";
 import Image from "next/image";
 import type { Project } from "pages/portfolio";
 
-export const ProjectCard = ({ project }: { project: Project }) => {
+export const ProjectCard = ({
+	project,
+	isFirst,
+}: {
+	project: Project;
+	isFirst: boolean;
+}) => {
 	return (
 		<article className="flex w-full flex-col gap-4 rounded-md bg-gray-800 p-4">
 			<h2 className="text-3xl font-bold text-gray-200">{project.title}</h2>
@@ -28,6 +34,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
 			</div>
 			<div className="overflow-hidden">
 				<Image
+					priority={isFirst}
 					className="rounded-md"
 					src={project.image.url}
 					width={project.image.width}
@@ -38,7 +45,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
 			</div>
 			<div className="flex justify-end gap-4">
 				<a
-					className="flex w-full items-center justify-center rounded-md border-2 border-red-600 bg-red-600 px-2 py-1.5 text-center text-sm font-medium text-gray-200 ring-offset-gray-900 transition duration-150 ease-in-out hover:scale-105 hover:border-red-800 hover:bg-red-800 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:outline-none sm:w-auto md:px-4 lg:text-sm"
+					className="flex w-full items-center justify-center rounded-md border-2 border-red-600 bg-red-600 px-2 py-1.5 text-center text-sm font-medium text-white ring-offset-gray-900 transition duration-150 ease-in-out hover:scale-105 hover:border-red-800 hover:bg-red-800 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:outline-none sm:w-auto md:px-4 lg:text-sm"
 					href={project.websiteUrl}
 					target="_blank"
 					rel="noreferrer"

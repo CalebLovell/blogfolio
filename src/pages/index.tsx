@@ -5,9 +5,16 @@ import { LatestProjects } from "@components/LatestProjects";
 import { PageWrapper } from "@components/PageWrapper";
 import { ProfileCard } from "@components/ProfileCard";
 import { getAllPostsMeta } from "@utils/mdx";
-import { techlessProjects } from "pages/portfolio";
+import type { Blog } from "pages/blog";
+import { homeProjects, type ProjectSummary } from "pages/portfolio";
 
-export default function Home({ blogs, projects }) {
+export default function Home({
+	blogs,
+	projects,
+}: {
+	blogs: Blog[];
+	projects: ProjectSummary[];
+}) {
 	return (
 		<PageWrapper>
 			<div className="px-3 md:px-5">
@@ -34,7 +41,7 @@ export const getStaticProps = () => {
 	return {
 		props: {
 			blogs: sortedBlogs.slice(0, 5),
-			projects: techlessProjects,
+			projects: homeProjects,
 		},
 	};
 };
