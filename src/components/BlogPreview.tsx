@@ -10,7 +10,7 @@ export const BlogPreview = ({
 }) => {
 	return (
 		<a
-			className="rounded-md transition duration-150 ease-in-out hover:scale-105 focus:ring-2 focus:ring-red-600 focus:ring-offset-4 focus:ring-offset-gray-800 focus:outline-none"
+			className="rounded-md transition duration-150 ease-in-out hover:scale-105 focus:ring-2 focus:ring-red-600 focus:ring-offset-4 focus:ring-offset-gray-800 focus:outline-hidden"
 			href={`/blog/${post.slug}`}
 		>
 			<article className="flex h-full flex-col overflow-hidden rounded-md">
@@ -40,7 +40,7 @@ export const BlogPreview = ({
 						</div>
 					</section>
 					<footer className="mt-6 flex items-center">
-						<div className="flex flex-shrink-0 items-center justify-center">
+						<div className="flex shrink-0 items-center justify-center">
 							<span className="sr-only">Caleb Lovell</span>
 							<Image
 								className="h-10 w-10 rounded-full object-cover"

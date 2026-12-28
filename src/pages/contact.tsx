@@ -62,7 +62,7 @@ export default function Contact() {
 					<div className="mt-4 flex rounded-md bg-gray-800 text-sm leading-none text-white">
 						<button
 							type="button"
-							className={`rounded-l-md px-3 py-3 transition-colors duration-150 ease-in hover:border-red-700 hover:bg-red-700 focus:z-10 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none sm:px-6 ${
+							className={`rounded-l-md px-3 py-3 transition-colors duration-150 ease-in hover:border-red-700 hover:bg-red-700 focus:z-10 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden sm:px-6 ${
 								prompts[0].id === 3 ? "bg-red-700" : "bg-gray-800"
 							}`}
 							onClick={() => {
@@ -74,7 +74,7 @@ export default function Contact() {
 						</button>
 						<button
 							type="button"
-							className={`rounded-r-md px-3 py-3 transition-colors duration-150 ease-in hover:border-red-700 hover:bg-red-700 focus:z-10 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none sm:px-6 ${
+							className={`rounded-r-md px-3 py-3 transition-colors duration-150 ease-in hover:border-red-700 hover:bg-red-700 focus:z-10 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden sm:px-6 ${
 								prompts[0].id === 0 ? "bg-red-700" : "bg-gray-800"
 							}`}
 							onClick={() => {
@@ -103,7 +103,7 @@ export default function Contact() {
 								{...register("name")}
 								id="name"
 								name="name"
-								className="mt-2 w-full rounded-md border border-gray-700 bg-gray-800 p-2 text-gray-200 placeholder-gray-400 focus:border-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-0 focus:outline-none sm:text-sm"
+								className="mt-2 w-full rounded-md border border-gray-700 bg-gray-800 p-2 text-gray-200 placeholder-gray-400 focus:border-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-0 focus:outline-hidden sm:text-sm"
 								placeholder="Your name"
 								type="text"
 								required
@@ -121,7 +121,7 @@ export default function Contact() {
 								{...register("email")}
 								id="email"
 								name="email"
-								className="mt-2 w-full rounded-md border border-gray-700 bg-gray-800 p-2 text-gray-200 placeholder-gray-400 focus:border-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-0 focus:outline-none sm:text-sm"
+								className="mt-2 w-full rounded-md border border-gray-700 bg-gray-800 p-2 text-gray-200 placeholder-gray-400 focus:border-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-0 focus:outline-hidden sm:text-sm"
 								placeholder="Your email"
 								type="email"
 								required
@@ -168,7 +168,7 @@ export default function Contact() {
 								{...register("message")}
 								id="message"
 								name="message"
-								className="mt-2 w-full rounded-md border border-gray-700 bg-gray-800 p-2 text-gray-200 placeholder-gray-400 focus:border-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-0 focus:outline-none sm:text-sm"
+								className="mt-2 w-full rounded-md border border-gray-700 bg-gray-800 p-2 text-gray-200 placeholder-gray-400 focus:border-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-0 focus:outline-hidden sm:text-sm"
 								placeholder="Your message"
 								required
 								rows={5}
@@ -189,7 +189,7 @@ export default function Contact() {
 						<button
 							type="submit"
 							disabled={isPending}
-							className="mt-4 inline-flex items-center rounded-md border-2 border-gray-800 bg-gray-800 px-4 py-2 text-sm leading-4 font-medium text-white hover:border-red-700 hover:bg-red-700 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"
+							className="inline-flex items-center rounded-md border-2 border-gray-800 bg-gray-800 px-4 py-2 text-sm leading-4 font-medium text-white hover:border-red-700 hover:bg-red-700 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden"
 						>
 							Submit
 							{isPending && <LoadingSpinner />}

@@ -16,7 +16,7 @@ export const MusicList = ({ list }: Props) => {
 				href={list.youtubePlaylistUrl}
 				target="_blank"
 				rel="noreferrer"
-				className="group flex items-center justify-between p-4 transition duration-75 ease-in-out focus-within:ring-2 focus-within:ring-red-600 focus-within:ring-inset hover:rounded-t-md hover:bg-gray-700 focus:outline-none"
+				className="group flex items-center justify-between p-4 transition duration-75 ease-in-out focus-within:ring-2 focus-within:ring-red-600 focus-within:ring-inset hover:rounded-t-md hover:bg-gray-700 focus:outline-hidden"
 			>
 				<h3 className="text-2xl font-semibold tracking-tight text-gray-200">
 					{list.genre}
@@ -36,7 +36,7 @@ export const MusicList = ({ list }: Props) => {
 							href={song.links.youtube}
 							target="_blank"
 							rel="noreferrer"
-							className="group flex justify-between px-4 py-3 transition duration-75 ease-in-out focus-within:ring-2 focus-within:ring-red-600 focus-within:ring-inset hover:bg-gray-700 focus:outline-none"
+							className="group flex justify-between px-4 py-3 transition duration-75 ease-in-out focus-within:ring-2 focus-within:ring-red-600 focus-within:ring-inset hover:bg-gray-700 focus:outline-hidden"
 						>
 							<div className="flex">
 								<div className="flex pr-4">

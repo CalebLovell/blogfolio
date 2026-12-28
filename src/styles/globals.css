@@ -1,6 +1,27 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+	--font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+@utility min-h-content {
+	min-height: var(--h-content-area);
+}
+
+@layer base {
+	/* Borders with no color of their own */
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		border-color: var(--color-gray-200);
+	}
+
+	button:not(:disabled) {
+		cursor: pointer;
+	}
+}
 
 @font-face {
 	font-family: 'Inter';
@@ -21,7 +42,7 @@
 }
 
 :root {
-	--h-content-area: calc(100vh - theme('height.1') - theme('height.14') - theme('height.20'));
+	--h-content-area: calc(100vh - 8.75rem);
 }
 
 /* custom scrollbar */
@@ -68,7 +89,7 @@
 }
 
 .sidebar[open]::backdrop {
-	background-color: rgb(55 65 81 / 0.75);
+	background-color: --alpha(var(--color-gray-700) / 75%);
 }
 
 @starting-style {

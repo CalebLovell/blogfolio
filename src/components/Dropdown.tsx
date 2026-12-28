@@ -1,4 +1,4 @@
-import { ChevronDownIcon } from "@heroicons/react/solid";
+import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import Link from "next/link";
 import * as React from "react";
 
@@ -49,7 +49,7 @@ export const Dropdown = ({ title, links }: Props) => {
 				type="button"
 				aria-expanded={isOpen}
 				onClick={() => setIsOpen(!isOpen)}
-				className="group ml-2 inline-flex items-center rounded-md p-2 text-base font-medium text-gray-200 hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"
+				className="group ml-2 inline-flex items-center rounded-md p-2 text-base font-medium text-gray-200 hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden"
 			>
 				<span>{title}</span>
 				<ChevronDownIcon
@@ -65,7 +65,7 @@ export const Dropdown = ({ title, links }: Props) => {
 								href={item.href}
 								key={item.name}
 								onClick={() => setIsOpen(false)}
-								className="w-32 rounded-md p-2 font-medium text-gray-200 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"
+								className="w-32 rounded-md p-2 font-medium text-gray-200 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden"
 							>
 								<p className="text-center text-base font-medium text-gray-200">
 									{item.name}

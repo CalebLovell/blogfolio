@@ -58,7 +58,7 @@ export const Footer = () => {
 					Built with Next.js, TailwindCSS and MDX.{" "}
 					<a
 						href="https://github.com/CalebLovell/blogfolio"
-						className="rounded-md text-red-500 hover:text-red-700 focus:ring-2 focus:ring-red-600 focus:ring-offset-gray-800 focus:outline-none"
+						className="rounded-md text-red-500 hover:text-red-700 focus:ring-2 focus:ring-red-600 focus:ring-offset-gray-800 focus:outline-hidden"
 						target="_blank"
 						rel="noreferrer"
 					>
@@ -71,7 +71,7 @@ export const Footer = () => {
 						<a
 							key={x.title}
 							href={x.href}
-							className="rounded-md p-2 text-gray-200 transition duration-500 ease-in-out hover:rotate-12 hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"
+							className="rounded-md p-2 text-gray-200 transition duration-500 ease-in-out hover:rotate-12 hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden"
 							target="_blank"
 							rel="noreferrer"
 						>

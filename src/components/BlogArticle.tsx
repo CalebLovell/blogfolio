@@ -38,7 +38,7 @@ export const BlogArticle = ({ meta, code }: { meta: Blog; code: string }) => {
 
 			<footer className="flex w-full max-w-3xl flex-row items-center justify-between text-sm">
 				<div className="flex">
-					<div className="flex flex-shrink-0 items-center justify-center">
+					<div className="flex shrink-0 items-center justify-center">
 						<span className="sr-only">Caleb Lovell</span>
 						<NextImage
 							className="h-10 w-10 rounded-full object-cover"
@@ -59,7 +59,7 @@ export const BlogArticle = ({ meta, code }: { meta: Blog; code: string }) => {
 					href={`https://github.com/CalebLovell/blogfolio/blob/main/posts/${meta.slug}.mdx`}
 					target="_blank"
 					rel="noreferrer"
-					className="flex items-center justify-center rounded-md border-2 border-red-600 bg-red-600 px-2 py-1.5 text-center text-sm font-medium text-white ring-offset-gray-900 transition duration-150 ease-in-out hover:border-red-700 hover:bg-red-700 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:outline-none"
+					className="flex items-center justify-center rounded-md border-2 border-red-600 bg-red-600 px-2 py-1.5 text-center text-sm font-medium text-white ring-offset-gray-900 transition duration-150 ease-in-out hover:border-red-700 hover:bg-red-700 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:outline-hidden"
 				>
 					View Source
 				</a>
