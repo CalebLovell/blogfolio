@@ -19,6 +19,7 @@ for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
 for (const path of [
 	"/robots.txt",
 	"/llms.txt",
+	"/googlec9ed95a5a097de62.html",
 	"/.well-known/security.txt",
 	"/site.webmanifest",
 	"/og-image.png",

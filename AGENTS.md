@@ -29,4 +29,5 @@ Next.js (pages router), posts written in MDX, Tailwind CSS 4, hosted on Vercel a
 - The contact form sends through Gmail with `MY_EMAIL` and `MY_PASSWORD`. That can only be tried on a deployed site,
   and previews send real email too
 - `src/utils/analytics.ts` event names must match the goals in Plausible's settings
+- `public/googlec9ed95a5a097de62.html` proves to Google Search Console that the site is Caleb's. Don't remove it
 - Pictures in a post need a width and height
