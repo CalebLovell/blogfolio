@@ -1,8 +1,8 @@
-import '../styles/globals.css';
+import "../styles/globals.css";
 
-import { ToastContainer } from '@components/ToastContainer';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { AppProps } from 'next/app';
+import { ToastContainer } from "@components/ToastContainer";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { AppProps } from "next/app";
 
 const queryClient = new QueryClient();
 

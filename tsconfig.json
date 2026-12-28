@@ -2,46 +2,27 @@
 	"compilerOptions": {
 		"baseUrl": "./src",
 		"paths": {
-			"@components/*": [
-				"components/*"
-			],
-			"@hooks/*": [
-				"hooks/*"
-			],
-			"@utils/*": [
-				"utils/*"
-			]
+			"@components/*": ["components/*"],
+			"@utils/*": ["utils/*"]
 		},
 		"allowJs": true,
-		"alwaysStrict": true,
 		"esModuleInterop": true,
 		"forceConsistentCasingInFileNames": true,
 		"isolatedModules": true,
 		"jsx": "react-jsx",
-		"lib": [
-			"dom",
-			"esnext"
-		],
+		"lib": ["dom", "esnext"],
 		"module": "esnext",
 		"moduleResolution": "bundler",
 		"noEmit": true,
 		"noFallthroughCasesInSwitch": true,
-		"noImplicitAny": false,
-		"noImplicitReturns": false,
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
 		"resolveJsonModule": true,
 		"skipLibCheck": true,
-		"strict": false,
-		"strictNullChecks": true,
+		"strict": true,
 		"target": "esnext",
 		"incremental": true
 	},
-	"exclude": [
-		"node_modules"
-	],
-	"include": [
-		"**/*.ts",
-		"**/*.tsx"
-	]
+	"exclude": ["node_modules"],
+	"include": ["**/*.ts", "**/*.tsx"]
 }

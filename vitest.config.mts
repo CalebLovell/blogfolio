@@ -1,17 +1,17 @@
-import path from 'path';
-import { defineConfig } from 'vitest/config';
+import path from "node:path";
+import { defineConfig } from "vitest/config";
 
-const src = path.resolve(import.meta.dirname, `src`);
+const src = path.resolve(import.meta.dirname, "src");
 
 export default defineConfig({
-	oxc: { jsx: { runtime: `automatic` } },
+	oxc: { jsx: { runtime: "automatic" } },
 	resolve: {
 		alias: {
-			'@components': `${src}/components`,
-			'@utils': `${src}/utils`,
+			"@components": `${src}/components`,
+			"@utils": `${src}/utils`,
 			api: `${src}/api`,
 			pages: `${src}/pages`,
 		},
 	},
-	test: { include: [`tests/**/*.test.{ts,tsx}`], restoreMocks: true },
+	test: { include: ["tests/**/*.test.{ts,tsx}"], restoreMocks: true },
 });
