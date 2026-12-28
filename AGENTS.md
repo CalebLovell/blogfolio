@@ -1,7 +1,7 @@
 # caleblovell.com
 
 Caleb's personal website: a portfolio, a blog and a contact form.
-Next.js (pages router), posts written in MDX, Tailwind CSS 3, hosted on Vercel at www.caleblovell.com.
+Next.js (pages router), posts written in MDX, Tailwind CSS 4, hosted on Vercel at www.caleblovell.com.
 
 ## Commands
 

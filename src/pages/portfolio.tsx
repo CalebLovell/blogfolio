@@ -3,7 +3,7 @@ import { PageWrapper } from "@components/PageWrapper";
 import { ProjectCard } from "@components/ProjectCard";
 import { ProjectDivider } from "@components/ProjectDivider";
 import {
-	SiD3dotjs,
+	SiD3,
 	SiFirebase,
 	SiNextdotjs,
 	SiPostgresql,
@@ -40,7 +40,7 @@ const projects: Project[] = [
 		websiteUrl: "https://www.latamap.com/",
 		githubUrl: "https://github.com/CalebLovell/latamap",
 		tech: [
-			{ title: "D3.js", icon: <SiD3dotjs fr={12} /> },
+			{ title: "D3.js", icon: <SiD3 fr={12} /> },
 			{ title: "Remix Run", icon: <SiRemix fr={12} /> },
 			{ title: "Prisma", icon: <SiPrisma fr={12} /> },
 			{ title: "Postgres", icon: <SiPostgresql fr={12} /> },
@@ -66,7 +66,7 @@ const projects: Project[] = [
 			{ title: "Next.js", icon: <SiNextdotjs fr={12} /> },
 			{ title: "React.js", icon: <SiReact fr={12} /> },
 			{ title: "Firebase", icon: <SiFirebase fr={12} /> },
-			{ title: "D3.js", icon: <SiD3dotjs fr={12} /> },
+			{ title: "D3.js", icon: <SiD3 fr={12} /> },
 			{ title: "Tailwind CSS", icon: <SiTailwindcss fr={12} /> },
 			{ title: "TypeScript", icon: <SiTypescript fr={12} /> },
 		],

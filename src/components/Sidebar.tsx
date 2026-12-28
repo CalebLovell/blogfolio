@@ -1,13 +1,13 @@
 import {
 	BookOpenIcon,
-	ChatIcon,
-	CodeIcon,
+	ChatBubbleOvalLeftEllipsisIcon,
+	CodeBracketIcon,
 	FolderOpenIcon,
 	HomeIcon,
 	MapIcon,
-	MusicNoteIcon,
-	XIcon,
-} from "@heroicons/react/outline";
+	MusicalNoteIcon,
+	XMarkIcon,
+} from "@heroicons/react/24/outline";
 import { useStore } from "@utils/store";
 import NextLink from "next/link";
 import * as React from "react";
@@ -35,21 +35,21 @@ export const Sidebar = () => {
 			className="sidebar m-0 h-full max-h-none w-80 max-w-full bg-gray-900 p-0 text-gray-200"
 		>
 			<div className="flex h-full w-full flex-col items-end space-y-4 px-3 pt-3">
-				<div className="mt-2 mb-4 flex w-full items-center justify-end text-center font-medium text-gray-200">
+				<div className="mt-2 mb-8 flex w-full items-center justify-end text-center font-medium text-gray-200">
 					<button
 						type="button"
 						onClick={() => setIsOpen(false)}
-						className="rounded-md p-2 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"
+						className="rounded-md p-2 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden"
 					>
 						<span className="sr-only">Close menu</span>
-						<XIcon className="h-6 w-6" aria-hidden="true" />
+						<XMarkIcon strokeWidth={2} className="h-6 w-6" aria-hidden="true" />
 					</button>
 				</div>
 				{mobileNavItems.map((x) => (
 					<NextLink
 						href={x.href}
 						key={x.title}
-						className="flex w-full items-center justify-between rounded-md bg-gray-800 p-2 text-center font-medium text-gray-200 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none"
+						className="flex w-full items-center justify-between rounded-md bg-gray-800 p-2 text-center font-medium text-gray-200 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-hidden"
 						onClick={() => setIsOpen(false)}
 					>
 						{x.title}
@@ -65,36 +65,38 @@ const mobileNavItems = [
 	{
 		title: "Home",
 		href: "/",
-		icon: <HomeIcon className="h-6 w-6" />,
+		icon: <HomeIcon strokeWidth={2} className="h-6 w-6" />,
 	},
 	{
 		title: "Blog",
 		href: "/blog",
-		icon: <BookOpenIcon className="h-6 w-6" />,
+		icon: <BookOpenIcon strokeWidth={2} className="h-6 w-6" />,
 	},
 	{
 		title: "Portfolio",
 		href: "/portfolio",
-		icon: <FolderOpenIcon className="h-6 w-6" />,
+		icon: <FolderOpenIcon strokeWidth={2} className="h-6 w-6" />,
 	},
 	{
 		title: "Tech Stack",
 		href: "/personal/tech",
-		icon: <CodeIcon className="h-6 w-6" />,
+		icon: <CodeBracketIcon strokeWidth={2} className="h-6 w-6" />,
 	},
 	{
 		title: "Travel",
 		href: "/personal/map",
-		icon: <MapIcon className="h-6 w-6" />,
+		icon: <MapIcon strokeWidth={2} className="h-6 w-6" />,
 	},
 	{
 		title: "Music",
 		href: "/personal/music",
-		icon: <MusicNoteIcon className="h-6 w-6" />,
+		icon: <MusicalNoteIcon strokeWidth={2} className="h-6 w-6" />,
 	},
 	{
 		title: "Contact",
 		href: "/contact",
-		icon: <ChatIcon className="h-6 w-6" />,
+		icon: (
+			<ChatBubbleOvalLeftEllipsisIcon strokeWidth={2} className="h-6 w-6" />
+		),
 	},
 ];

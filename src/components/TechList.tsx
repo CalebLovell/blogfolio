@@ -1,5 +1,5 @@
 import {
-	SiCss3,
+	SiCss,
 	SiDocker,
 	SiEslint,
 	SiExpo,
@@ -24,7 +24,7 @@ import {
 
 const frontend = [
 	{ title: "HTML", icon: <SiHtml5 fr={12} size={40} /> },
-	{ title: "CSS", icon: <SiCss3 fr={12} size={40} /> },
+	{ title: "CSS", icon: <SiCss fr={12} size={40} /> },
 	{ title: "Tailwind CSS", icon: <SiTailwindcss fr={12} size={40} /> },
 	{ title: "React.js", icon: <SiReact fr={12} size={40} /> },
 	{ title: "Next.js", icon: <SiNextdotjs fr={12} size={40} /> },
@@ -73,7 +73,7 @@ const backend = [
 export const TechList = () => {
 	return (
 		<div className="w-full space-y-6 px-3 md:px-5">
-			<h3 className="my-4 text-2xl font-semibold tracking-tight text-gray-200">
+			<h3 className="mt-4 mb-6 text-2xl font-semibold tracking-tight text-gray-200">
 				Frontend Tech Stack
 			</h3>
 			<ul className="grid grid-cols-2 gap-x-4 gap-y-4 text-red-400 sm:grid-cols-4 md:grid-cols-5">
@@ -89,7 +89,7 @@ export const TechList = () => {
 					</li>
 				))}
 			</ul>
-			<h3 className="my-4 text-2xl font-semibold tracking-tight text-gray-200">
+			<h3 className="mt-4 mb-6 text-2xl font-semibold tracking-tight text-gray-200">
 				Backend Tech Stack
 			</h3>
 			<ul className="grid grid-cols-2 gap-x-4 gap-y-4 text-red-400 sm:grid-cols-4 md:grid-cols-5">

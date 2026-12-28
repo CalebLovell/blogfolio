@@ -1,10 +1,10 @@
 import {
 	CheckCircleIcon,
-	ExclamationIcon,
+	ExclamationTriangleIcon,
 	InformationCircleIcon,
 	XCircleIcon,
-	XIcon,
-} from "@heroicons/react/solid";
+	XMarkIcon,
+} from "@heroicons/react/20/solid";
 import type { Appearance } from "@utils/toasts";
 
 type Props = {
@@ -31,10 +31,10 @@ export const Toast = ({ appearance, onDismiss, children }: Props) => {
 					onClick={() => onDismiss()}
 					className={`p-1 ${getBgColor100(appearance)} rounded-md ${getTextColor500(appearance)} ${getHoverBgColor100(
 						appearance,
-					)} focus:ring-2 focus:ring-offset-2 focus:outline-none ${getFocusRingColor100(appearance)} ${getFocusRingColor600(appearance)}`}
+					)} focus:ring-2 focus:ring-offset-2 focus:outline-hidden ${getFocusRingColor100(appearance)} ${getFocusRingColor600(appearance)}`}
 				>
 					<span className="sr-only">Dismiss</span>
-					<XIcon className="h-6 w-6" />
+					<XMarkIcon className="h-6 w-6" />
 				</button>
 			</div>
 		</div>
@@ -146,7 +146,7 @@ const renderIcon = (appearance: Appearance) => {
 			);
 		case "warning":
 			return (
-				<ExclamationIcon
+				<ExclamationTriangleIcon
 					className={`h-6 w-6 pt-0.5 ${getTextColor400(appearance)}`}
 				/>
 			);

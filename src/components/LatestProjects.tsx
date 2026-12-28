@@ -37,7 +37,7 @@ const ProjectPreview = ({
 				href={project.websiteUrl}
 				target="_blank"
 				rel="noopener noreferrer"
-				className="flex flex-col gap-4 focus:outline-none"
+				className="flex flex-col gap-4 focus:outline-hidden"
 			>
 				<p className="text-lg font-medium text-gray-200">{project.title}</p>
 				<Image

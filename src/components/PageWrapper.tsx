@@ -52,7 +52,7 @@ export const PageWrapper: React.FC<Props> = ({ metadata, children }) => {
 				<meta name="twitter:image:alt" content={description} />
 			</Head>
 			<div className="bg-gray-900">
-				<div className="h-1 bg-gradient-to-r from-purple-400 via-pink-500 to-red-500" />
+				<div className="h-1 bg-linear-to-r from-purple-400 via-pink-500 to-red-500" />
 				<div className="mx-auto max-w-6xl">
 					<Header />
 					<main className="min-h-content flex flex-col">{children}</main>

@@ -20,7 +20,7 @@ export const ErrorMessage = ({ code, title, message }: Props) => {
 				<p className="text-base text-gray-400">{message}</p>
 				<NextLink
 					href="/"
-					className="rounded-md p-2 text-base font-medium text-red-500 hover:text-red-400 focus:ring-2 focus:ring-red-600 focus:outline-none"
+					className="rounded-md p-2 text-base font-medium text-red-500 hover:text-red-400 focus:ring-2 focus:ring-red-600 focus:outline-hidden"
 				>
 					Go home<span aria-hidden="true"> &rarr;</span>
 				</NextLink>

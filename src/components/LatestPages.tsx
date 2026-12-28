@@ -1,30 +1,32 @@
 import {
-	ChatIcon,
+	ChatBubbleOvalLeftEllipsisIcon,
 	FolderOpenIcon,
 	MapIcon,
-	MusicNoteIcon,
-} from "@heroicons/react/outline";
+	MusicalNoteIcon,
+} from "@heroicons/react/24/outline";
 
 const sections = [
 	{
 		title: "My Portfolio",
 		href: "/portfolio",
-		icon: <FolderOpenIcon className="h-6 w-6" />,
+		icon: <FolderOpenIcon strokeWidth={2} className="h-6 w-6" />,
 	},
 	{
 		title: "My Travel Map",
 		href: "/personal/map",
-		icon: <MapIcon className="h-6 w-6" />,
+		icon: <MapIcon strokeWidth={2} className="h-6 w-6" />,
 	},
 	{
 		title: "Music Playlists",
 		href: "/personal/music",
-		icon: <MusicNoteIcon className="h-6 w-6" />,
+		icon: <MusicalNoteIcon strokeWidth={2} className="h-6 w-6" />,
 	},
 	{
 		title: "Say Hi",
 		href: "/contact",
-		icon: <ChatIcon className="h-6 w-6" />,
+		icon: (
+			<ChatBubbleOvalLeftEllipsisIcon strokeWidth={2} className="h-6 w-6" />
+		),
 	},
 ];
 

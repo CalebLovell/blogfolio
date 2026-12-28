@@ -1,5 +1,5 @@
-import { GlobeAltIcon } from "@heroicons/react/outline";
-import { CodeIcon } from "@heroicons/react/solid";
+import { CodeBracketIcon } from "@heroicons/react/20/solid";
+import { GlobeAltIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import type { Project } from "pages/portfolio";
 
@@ -45,22 +45,22 @@ export const ProjectCard = ({
 			</div>
 			<div className="flex justify-end gap-4">
 				<a
-					className="flex w-full items-center justify-center rounded-md border-2 border-red-600 bg-red-600 px-2 py-1.5 text-center text-sm font-medium text-white ring-offset-gray-900 transition duration-150 ease-in-out hover:scale-105 hover:border-red-800 hover:bg-red-800 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:outline-none sm:w-auto md:px-4 lg:text-sm"
+					className="flex w-full items-center justify-center rounded-md border-2 border-red-600 bg-red-600 px-2 py-1.5 text-center text-sm font-medium text-white ring-offset-gray-900 transition duration-150 ease-in-out hover:scale-105 hover:border-red-800 hover:bg-red-800 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:outline-hidden sm:w-auto md:px-4 lg:text-sm"
 					href={project.websiteUrl}
 					target="_blank"
 					rel="noreferrer"
 				>
 					Visit Website
-					<GlobeAltIcon className="ml-2 h-5 w-5" />
+					<GlobeAltIcon strokeWidth={2} className="ml-2 h-5 w-5" />
 				</a>
 				<a
-					className="flex w-full items-center justify-center rounded-md border-2 border-white bg-transparent px-2 py-1.5 text-center text-sm font-medium text-gray-200 ring-offset-gray-900 transition duration-150 ease-in-out hover:scale-105 hover:bg-white hover:text-black focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:outline-none sm:w-auto md:px-4 lg:text-sm"
+					className="flex w-full items-center justify-center rounded-md border-2 border-white bg-transparent px-2 py-1.5 text-center text-sm font-medium text-gray-200 ring-offset-gray-900 transition duration-150 ease-in-out hover:scale-105 hover:bg-white hover:text-black focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:outline-hidden sm:w-auto md:px-4 lg:text-sm"
 					href={project.githubUrl}
 					target="_blank"
 					rel="noreferrer"
 				>
 					View Code
-					<CodeIcon className="ml-2 h-5 w-5" />
+					<CodeBracketIcon className="ml-2 h-5 w-5" />
 				</a>
 			</div>
 		</article>

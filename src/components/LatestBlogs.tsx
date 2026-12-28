@@ -1,4 +1,4 @@
-import { BookOpenIcon } from "@heroicons/react/solid";
+import { BookOpenIcon } from "@heroicons/react/20/solid";
 import type { Blog } from "pages/blog";
 
 export const LatestBlogs = ({ blogs }: { blogs: Blog[] }) => {
@@ -21,7 +21,7 @@ export const LatestBlogs = ({ blogs }: { blogs: Blog[] }) => {
 					>
 						<a
 							href={`/blog/${blog.slug}`}
-							className="flex flex-row gap-4 focus:outline-none"
+							className="flex flex-row gap-4 focus:outline-hidden"
 						>
 							<div className="flex w-full flex-col">
 								<p className="mr-3 text-lg font-medium text-gray-200">
@@ -39,13 +39,13 @@ export const LatestBlogs = ({ blogs }: { blogs: Blog[] }) => {
 							<div className="hidden flex-col items-end justify-between sm:flex">
 								<time
 									dateTime={blog.publishedAt}
-									className="flex flex-shrink-0 items-center text-sm font-semibold whitespace-nowrap text-gray-300"
+									className="flex shrink-0 items-center text-sm font-semibold whitespace-nowrap text-gray-300"
 								>
 									{blog.publishedAt}
 								</time>
-								<p className="flex flex-shrink-0 items-center text-sm font-semibold whitespace-nowrap text-gray-300">
+								<p className="flex shrink-0 items-center text-sm font-semibold whitespace-nowrap text-gray-300">
 									<BookOpenIcon
-										className="mr-1.5 h-5 w-5 flex-shrink-0 text-gray-300"
+										className="mr-1.5 h-5 w-5 shrink-0 text-gray-300"
 										aria-hidden="true"
 									/>
 									{blog.readingTime} to read
