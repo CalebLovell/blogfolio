@@ -1,8 +1,8 @@
-import { BlogArticle } from '@components/BlogArticle';
-import { PageWrapper } from '@components/PageWrapper';
-import { getAllPostsMeta, getPostBySlug } from '@utils/mdx';
-import { GetStaticProps } from 'next';
-import { Blog } from 'pages/blog';
+import { BlogArticle } from "@components/BlogArticle";
+import { PageWrapper } from "@components/PageWrapper";
+import { getAllPostsMeta, getPostBySlug } from "@utils/mdx";
+import type { GetStaticProps } from "next";
+import type { Blog } from "pages/blog";
 
 export const getStaticPaths = () => {
 	const posts = getAllPostsMeta();
@@ -15,14 +15,14 @@ export const getStaticPaths = () => {
 	};
 };
 
-export const getStaticProps: GetStaticProps = async context => {
+export const getStaticProps: GetStaticProps = async (context) => {
 	const slug = context.params?.slug as string;
 	const post = await getPostBySlug(slug);
 
 	return { props: post };
 };
 
-export default function BlogPage({ meta, code }: { meta: Blog; code: any }) {
+export default function BlogPage({ meta, code }: { meta: Blog; code: string }) {
 	const metadata = {
 		title: meta.title,
 		description: meta.description,

@@ -1,4 +1,4 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
 export type Appearance = `info` | `success` | `warning` | `error`;
 
@@ -15,8 +15,13 @@ export const useToasts = create<ToastState>((set, get) => ({
 	toasts: [],
 	addToast: (message, appearance) => {
 		const id = nextId++;
-		set(state => ({ toasts: [...state.toasts, { id, message, appearance }] }));
+		set((state) => ({
+			toasts: [...state.toasts, { id, message, appearance }],
+		}));
 		setTimeout(() => get().removeToast(id), DISMISS_AFTER_MS);
 	},
-	removeToast: id => set(state => ({ toasts: state.toasts.filter(toast => toast.id !== id) })),
+	removeToast: (id) =>
+		set((state) => ({
+			toasts: state.toasts.filter((toast) => toast.id !== id),
+		})),
 }));

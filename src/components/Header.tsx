@@ -1,45 +1,46 @@
-import { Dropdown } from '@components/Dropdown';
-import { BookOpenIcon, ChatIcon, FolderOpenIcon, MapIcon, MenuAlt2Icon, MusicNoteIcon } from '@heroicons/react/outline';
-import { useStore } from '@utils/store';
-import NextLink from 'next/link';
-import * as React from 'react';
+import { Dropdown } from "@components/Dropdown";
+import { MenuAlt2Icon } from "@heroicons/react/outline";
+import { useStore } from "@utils/store";
+import NextLink from "next/link";
 
 export const Header = () => {
-	const isOpen = useStore(state => state.sidebarIsOpen);
-	const setIsOpen = useStore(state => state.setSidebarIsOpen);
+	const isOpen = useStore((state) => state.sidebarIsOpen);
+	const setIsOpen = useStore((state) => state.setSidebarIsOpen);
 
 	return (
-		<header className='flex items-center justify-between p-2 sm:p-0 h-14'>
-			<div className='items-center justify-between hidden h-full sm:flex'>
+		<header className="flex h-14 items-center justify-between p-2 sm:p-0">
+			<div className="hidden h-full items-center justify-between sm:flex">
 				<NextLink
-					href='/'
-					className='p-2 font-medium text-center text-gray-200 transition duration-150 ease-in-out rounded-md sm:mx-2 lg:px-4 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800'
+					href="/"
+					className="rounded-md p-2 text-center font-medium text-gray-200 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none sm:mx-2 lg:px-4"
 				>
 					Home
 				</NextLink>
 			</div>
-			<nav className='flex items-center justify-between h-full'>
+			<nav className="flex h-full items-center justify-between">
 				<button
-					className='block p-2 font-medium text-center text-gray-200 transition duration-150 ease-in-out rounded-md sm:hidden sm:mx-2 lg:px-4 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800'
+					type="button"
+					aria-expanded={isOpen}
+					className="block rounded-md p-2 text-center font-medium text-gray-200 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none sm:mx-2 sm:hidden lg:px-4"
 					onClick={() => setIsOpen(!isOpen)}
 				>
-					<span className='sr-only'>Open menu</span>
-					<MenuAlt2Icon className='w-6 h-6' aria-hidden='true' />
+					<span className="sr-only">Open menu</span>
+					<MenuAlt2Icon className="h-6 w-6" aria-hidden="true" />
 				</button>
 
-				<div className='hidden sm:flex'>
-					{desktopNavItems.map(x =>
-						x.type === `link` ? (
+				<div className="hidden sm:flex">
+					{desktopNavItems.map((x) =>
+						x.type === "link" ? (
 							<NextLink
 								href={x.href}
 								key={x.title}
-								className='p-2 mx-1 font-medium text-center text-gray-200 transition duration-150 ease-in-out rounded-md sm:mx-2 lg:px-4 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800'
+								className="mx-1 rounded-md p-2 text-center font-medium text-gray-200 transition duration-150 ease-in-out hover:bg-red-600 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-gray-800 focus:outline-none sm:mx-2 lg:px-4"
 							>
 								{x.title}
 							</NextLink>
-						) : x.type === `dropdown` ? (
+						) : x.type === "dropdown" ? (
 							<Dropdown title={x.title} links={x.links} key={x.title} />
-						) : null
+						) : null,
 					)}
 				</div>
 			</nav>
@@ -51,7 +52,6 @@ type LinkItem = {
 	type: `link`;
 	title: string;
 	href: string;
-	icon: React.ReactNode;
 };
 
 type DropdownItem = {
@@ -60,38 +60,43 @@ type DropdownItem = {
 	links: {
 		name: string;
 		href: string;
-		icon: React.ReactNode;
 	}[];
 };
 
 type NavItems = Array<LinkItem | DropdownItem>;
 
-export const desktopNavItems: NavItems = [
+const desktopNavItems: NavItems = [
 	{
-		type: `link`,
-		title: `Blog`,
-		href: `/blog`,
-		icon: <BookOpenIcon className='w-6 h-6' />,
+		type: "link",
+		title: "Blog",
+		href: "/blog",
 	},
 	{
-		type: `link`,
-		title: `Portfolio`,
-		href: `/portfolio`,
-		icon: <FolderOpenIcon className='w-6 h-6' />,
+		type: "link",
+		title: "Portfolio",
+		href: "/portfolio",
 	},
 	{
-		type: `dropdown`,
-		title: `Personal`,
+		type: "dropdown",
+		title: "Personal",
 		links: [
-			{ name: `Tech Stack`, href: `/personal/tech`, icon: <ChatIcon className='w-6 h-6' /> },
-			{ name: `Travel`, href: `/personal/map`, icon: <MapIcon className='w-6 h-6' /> },
-			{ name: `Music`, href: `/personal/music`, icon: <MusicNoteIcon className='w-6 h-6' /> },
+			{
+				name: "Tech Stack",
+				href: "/personal/tech",
+			},
+			{
+				name: "Travel",
+				href: "/personal/map",
+			},
+			{
+				name: "Music",
+				href: "/personal/music",
+			},
 		],
 	},
 	{
-		type: `link`,
-		title: `Contact`,
-		href: `/contact`,
-		icon: <ChatIcon className='w-6 h-6' />,
+		type: "link",
+		title: "Contact",
+		href: "/contact",
 	},
 ];

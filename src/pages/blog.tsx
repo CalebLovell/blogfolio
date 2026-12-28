@@ -1,7 +1,7 @@
-import { BlogPreview } from '@components/BlogPreview';
-import { HeroSection } from '@components/HeroSection';
-import { PageWrapper } from '@components/PageWrapper';
-import { getAllPostsMeta } from '@utils/mdx';
+import { BlogPreview } from "@components/BlogPreview";
+import { HeroSection } from "@components/HeroSection";
+import { PageWrapper } from "@components/PageWrapper";
+import { getAllPostsMeta } from "@utils/mdx";
 
 export interface Blog {
 	index: number;
@@ -17,16 +17,19 @@ export interface Blog {
 
 const metadata = {
 	title: `Caleb Lovell's Blog`,
-	description: `Posts about tech, travel, languages, books, etc.`,
+	description: "Posts about tech, travel, languages, books, etc.",
 };
 
 export default function Blog({ blogs }: { blogs: Blog[] }) {
 	return (
 		<PageWrapper metadata={metadata}>
-			<HeroSection title='Blog' subtitle='All my articles on tech, languages, travel, etc' />
-			<section className='grid gap-5 mx-3 my-4 md:mx-5 sm:grid-cols-2 lg:grid-cols-3 max-w-none'>
-				{blogs?.map(post => (
-					<BlogPreview key={post.title} post={post} />
+			<HeroSection
+				title="Blog"
+				subtitle="All my articles on tech, languages, travel, etc"
+			/>
+			<section className="mx-3 my-4 grid max-w-none gap-5 sm:grid-cols-2 md:mx-5 lg:grid-cols-3">
+				{blogs.map((post, i) => (
+					<BlogPreview key={post.title} post={post} isFirst={i === 0} />
 				))}
 			</section>
 		</PageWrapper>
