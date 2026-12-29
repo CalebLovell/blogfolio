@@ -16,7 +16,7 @@ updates:
       security:
         applies-to: security-updates
         patterns: ["*"]
-      # Weekly minor and patch bumps in one PR; majors get their own PRs
+      # Weekly minor and patch bumps in one PR; majors get their own PRs. All merge themselves once tests pass
       minor-and-patch:
         applies-to: version-updates
         patterns: ["*"]
